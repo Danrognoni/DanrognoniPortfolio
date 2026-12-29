@@ -1,0 +1,77 @@
+---
+import { CAPABILITIES } from '../data/portfolio';
+---
+
+<section id="capacidades" class="section-band section-anchor" aria-labelledby="capacidades-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="capacidades-heading" class="section-title">Capacidades técnicas</h2>
+      <p class="section-lead">
+        Herramientas y lenguajes agrupados por dominio de ingeniería, reflejando el stack efectivamente utilizado en producción.
+      </p>
+    </div>
+
+    <div class="cap-ledger">
+      {
+        CAPABILITIES.map((row) => (
+          <div class="cap-row">
+            <div class="cap-domain">
+              <h3 class="cap-name">{row.domain}</h3>
+              <p class="cap-focus">{row.focus}</p>
+            </div>
+            <p class="cap-tech" translate="no">
+              {row.technologies.join(' · ')}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .cap-ledger {
+    border-block-start: 2px solid var(--ink-primary);
+  }
+
+  .cap-row {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: clamp(1.25rem, 2.8vw, 1.75rem);
+    border-block-end: 1px solid var(--line-subtle);
+    align-items: baseline;
+  }
+
+  @media (min-width: 54rem) {
+    .cap-row {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: var(--space-8);
+    }
+  }
+
+  .cap-domain {
+    min-width: 0;
+  }
+
+  .cap-name {
+    font-size: 1.15625rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .cap-focus {
+    margin-block-start: var(--space-1);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-secondary);
+    max-width: 46ch;
+  }
+
+  .cap-tech {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.75;
+    color: var(--ink-primary);
+    overflow-wrap: anywhere;
+  }
+</style>

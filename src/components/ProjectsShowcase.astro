@@ -1,0 +1,805 @@
+---
+import { Image } from 'astro:assets';
+import doctorChartImg from '../assets/projects/doctorchart-live.png';
+import turnosMedicosImg from '../assets/projects/turnosmedicos-live.png';
+import pointlyImg from '../assets/projects/pointly-live.png';
+import { PROJECTS } from '../data/portfolio';
+
+const [doctorchart, pointly, gouras, julieta] = PROJECTS;
+
+const pointlyFlow = [
+  { title: 'Compra / QR', detail: 'Mostrador móvil', accent: false },
+  { title: 'Idempotency-Key', detail: 'Control atómico', accent: true },
+  { title: 'Ledger SQL', detail: 'Append-only', accent: false },
+  { title: 'Outbox', detail: 'Email y webhooks', accent: false },
+] as const;
+---
+
+<section id="proyectos" class="section-band section-anchor" aria-labelledby="proyectos-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="proyectos-heading" class="section-title">Proyectos en producción y arquitectura</h2>
+      <p class="section-lead">
+        Cuatro sistemas reales construidos de extremo a extremo. Los dos primeros son productos SaaS multi-tenant operados desde ByCode Software; los dos siguientes, plataformas editoriales y e-commerce a medida.
+      </p>
+    </div>
+
+    <!-- CASE 1: DoctorChart & TurnosMédicos — Full-width flagship spread -->
+    <article id={doctorchart.id} class="case-spread section-anchor">
+      <div class="case-header">
+        <div class="case-title-block">
+          <h3 class="case-name">{doctorchart.name}</h3>
+          <p class="case-category">{doctorchart.category}</p>
+          <p class="case-scope mono">{doctorchart.scope}</p>
+        </div>
+        <div class="case-links">
+          {
+            doctorchart.links.map((link, idx) => (
+              <a
+                class={idx === 0 ? 'btn btn-primary' : 'btn btn-tonal'}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{link.label}</span>
+                <svg class="btn-icon btn-icon-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="exhibition-plate" data-screen-switcher>
+        <div class="plate-bar">
+          <span class="plate-static-title">DoctorChart y TurnosMédicos · Vistas públicas</span>
+          <div class="plate-tabs" role="tablist" aria-label="Vistas públicas de DoctorChart y TurnosMédicos">
+            <button
+              type="button"
+              role="tab"
+              id="tab-doctorchart"
+              class="plate-tab"
+              aria-selected="true"
+              aria-controls="panel-doctorchart"
+              data-switch-target="panel-doctorchart"
+            >
+              DoctorChart · Historia clínica y curvas OMS
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-turnosmedicos"
+              class="plate-tab"
+              aria-selected="false"
+              aria-controls="panel-turnosmedicos"
+              data-switch-target="panel-turnosmedicos"
+              tabindex="-1"
+            >
+              TurnosMédicos · Portal público de turnos
+            </button>
+          </div>
+          <span class="plate-note mono">Capturas reales públicas · datos ficticios</span>
+        </div>
+
+        <div class="plate-stage">
+          <figure id="panel-doctorchart" role="tabpanel" aria-labelledby="tab-doctorchart" class="plate-panel" data-switch-panel="panel-doctorchart">
+            <Image
+              src={doctorChartImg}
+              alt="Captura pública del sitio de DoctorChart mostrando la historia clínica y una curva pediátrica OMS de demostración con datos ficticios."
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 768px) 92vw, 1140px"
+              loading="eager"
+              fetchpriority="high"
+              class="plate-image"
+            />
+          </figure>
+          <figure id="panel-turnosmedicos" role="tabpanel" aria-labelledby="tab-turnosmedicos" class="plate-panel" data-switch-panel="panel-turnosmedicos">
+            <Image
+              src={turnosMedicosImg}
+              alt="Captura pública del portal TurnosMédicos con búsqueda por modalidad, especialidad, provincia y localidad."
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 768px) 92vw, 1140px"
+              loading="lazy"
+              class="plate-image"
+            />
+          </figure>
+        </div>
+      </div>
+
+      <div class="case-spec-grid">
+        <div class="spec-col">
+          <h4 class="spec-heading">Problema y contexto</h4>
+          <p class="spec-body">{doctorchart.context}</p>
+          <p class="spec-body spec-body-secondary">{doctorchart.problem}</p>
+        </div>
+
+        <div class="spec-col">
+          <h4 class="spec-heading">Decisiones de ingeniería</h4>
+          <ul class="spec-list">
+            {doctorchart.decisions.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+
+        <div class="spec-col">
+          <h4 class="spec-heading">Diferenciación y stack</h4>
+          <ul class="proof-list">
+            {doctorchart.differentiation.map((item) => <li class="tabular">{item}</li>)}
+          </ul>
+          <p class="stack-line mono" translate="no">{doctorchart.stack.join(' · ')}</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 2: Pointly — Asymmetric split flagship (Content leads in DOM for mobile & desktop clarity) -->
+    <article id={pointly.id} class="case-split section-anchor">
+      <div class="split-content">
+        <h3 class="case-name">{pointly.name}</h3>
+        <p class="case-category">{pointly.category}</p>
+        <p class="case-scope mono">{pointly.scope}</p>
+
+        <p class="spec-body spec-body-lead">{pointly.context}</p>
+        <p class="spec-body spec-body-secondary">{pointly.problem}</p>
+
+        <h4 class="spec-heading spec-heading-spaced">Decisiones clave</h4>
+        <ul class="spec-list">
+          {pointly.decisions.map((item) => <li>{item}</li>)}
+        </ul>
+
+        <p class="stack-line mono" translate="no">{pointly.stack.join(' · ')}</p>
+
+        <div class="split-actions">
+          {
+            pointly.links.map((link) => (
+              <a class="btn btn-primary" href={link.href} target="_blank" rel="noopener noreferrer">
+                <span>{link.label}</span>
+                <svg class="btn-icon btn-icon-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="split-media">
+        <div class="exhibition-plate exhibition-plate-compact">
+          <div class="plate-bar plate-bar-single">
+            <span class="plate-caption-title">Pointly · Billetera QR y fidelización</span>
+            <span class="plate-note mono">Captura real pública · ejemplo comercial</span>
+          </div>
+          <div class="plate-stage">
+            <figure class="plate-panel">
+              <Image
+                src={pointlyImg}
+                alt="Captura pública de Pointly mostrando el flujo de acreditación de puntos en Brote Café y la billetera digital de demostración."
+                widths={[560, 840, 1120]}
+                sizes="(max-width: 960px) 92vw, 640px"
+                loading="lazy"
+                class="plate-image"
+              />
+            </figure>
+          </div>
+        </div>
+
+        <!-- Responsive, crisp architectural flow diagram readable from 320px to 1440px -->
+        <figure class="arch-flow" aria-label="Flujo transaccional de Pointly: compra, clave de idempotencia, ledger append-only y outbox con webhooks">
+          <figcaption class="arch-diagram-label mono">Flujo transaccional · Go 1.27 + PostgreSQL</figcaption>
+          <ol class="flow-steps">
+            {
+              pointlyFlow.map((step, index) => (
+                <li class:list={['flow-step', step.accent && 'flow-step-accent']}>
+                  <span class="flow-step-title mono" translate="no">{step.title}</span>
+                  <span class="flow-step-detail">{step.detail}</span>
+                  {index < pointlyFlow.length - 1 && (
+                    <span class="flow-connector" aria-hidden="true">→</span>
+                  )}
+                </li>
+              ))
+            }
+          </ol>
+        </figure>
+      </div>
+    </article>
+
+    <!-- CASES 3 & 4: Asymmetric Editorial Diptych (Explicitly Editorial Architectural Plates) -->
+    <div class="case-diptych">
+      <!-- CASE 3: Goura's Music & Fonograma Records -->
+      <article id={gouras.id} class="diptych-item section-anchor">
+        <div class="diptych-head">
+          <h3 class="case-name case-name-md">{gouras.name}</h3>
+          <p class="case-category">{gouras.category}</p>
+        </div>
+
+        <figure class="editorial-plate editorial-plate-warm" aria-label="Lámina editorial de arquitectura de Goura's Music y Fonograma Records">
+          <div class="editorial-plate-top">
+            <span class="mono editorial-plate-kind">Lámina editorial · Arquitectura web</span>
+            <span class="mono editorial-plate-loc">Buenos Aires</span>
+          </div>
+          <svg class="editorial-plate-art" viewBox="0 0 480 142" aria-hidden="true">
+            <g fill="none" stroke="currentColor">
+              <circle cx="96" cy="71" r="48" stroke-opacity="0.38" stroke-width="1.2" />
+              <circle cx="96" cy="71" r="32" stroke-opacity="0.26" stroke-width="1" />
+              <circle cx="96" cy="71" r="18" stroke-opacity="0.55" stroke-width="1.2" />
+              <circle cx="96" cy="71" r="4" fill="currentColor" />
+              <line x1="176" y1="33" x2="452" y2="33" stroke-opacity="0.28" stroke-width="1" />
+              <line x1="176" y1="52" x2="452" y2="52" stroke-opacity="0.38" stroke-width="1" />
+              <line x1="176" y1="71" x2="452" y2="71" stroke-opacity="0.6" stroke-width="1.2" />
+              <line x1="176" y1="90" x2="452" y2="90" stroke-opacity="0.38" stroke-width="1" />
+              <line x1="176" y1="109" x2="452" y2="109" stroke-opacity="0.28" stroke-width="1" />
+              <rect x="218" y="43" width="44" height="56" rx="3" stroke-opacity="0.78" stroke-width="1.2" />
+              <rect x="304" y="59" width="62" height="24" rx="3" stroke-opacity="0.9" stroke-width="1.2" />
+            </g>
+          </svg>
+          <figcaption class="editorial-plate-foot">
+            <span class="editorial-plate-title">La Guitarrería Variopinta</span>
+            <span class="mono editorial-plate-spec" translate="no">Next.js 16 · Express 5 · Prisma · PostgreSQL</span>
+          </figcaption>
+        </figure>
+
+        <div class="diptych-body">
+          <p class="spec-body">{gouras.context}</p>
+          <p class="spec-body spec-body-secondary">{gouras.problem}</p>
+          <ul class="spec-list">
+            {gouras.decisions.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="stack-line mono" translate="no">{gouras.stack.join(' · ')}</p>
+          {
+            gouras.availabilityNote && (
+              <p class="availability-note">{gouras.availabilityNote}</p>
+            )
+          }
+        </div>
+      </article>
+
+      <!-- CASE 4: Julieta Photography -->
+      <article id={julieta.id} class="diptych-item section-anchor">
+        <div class="diptych-head">
+          <h3 class="case-name case-name-md">{julieta.name}</h3>
+          <p class="case-category">{julieta.category}</p>
+        </div>
+
+        <figure class="editorial-plate editorial-plate-mono" aria-label="Lámina editorial de arquitectura de Julieta Photography">
+          <div class="editorial-plate-top">
+            <span class="mono editorial-plate-kind">Lámina editorial · CMS in-situ</span>
+            <span class="mono editorial-plate-loc">SSR + Spring Boot</span>
+          </div>
+          <svg class="editorial-plate-art" viewBox="0 0 480 142" aria-hidden="true">
+            <g fill="none" stroke="currentColor">
+              <rect x="28" y="18" width="186" height="106" rx="2" stroke-opacity="0.5" stroke-width="1.2" />
+              <path d="M48 38v-8h8M194 30h8v8M48 104v8h8M194 112h8v-8" stroke-opacity="0.9" stroke-width="1.4" />
+              <circle cx="121" cy="71" r="24" stroke-opacity="0.6" stroke-width="1.2" />
+              <line x1="121" y1="38" x2="121" y2="104" stroke-opacity="0.26" stroke-width="1" />
+              <line x1="88" y1="71" x2="154" y2="71" stroke-opacity="0.26" stroke-width="1" />
+              <rect x="242" y="18" width="210" height="46" rx="2" stroke-opacity="0.38" stroke-width="1" />
+              <rect x="242" y="78" width="100" height="46" rx="2" stroke-opacity="0.62" stroke-width="1.2" />
+              <rect x="352" y="78" width="100" height="46" rx="2" stroke-opacity="0.38" stroke-width="1" />
+            </g>
+          </svg>
+          <figcaption class="editorial-plate-foot">
+            <span class="editorial-plate-title">Portfolio y edición en vivo</span>
+            <span class="mono editorial-plate-spec" translate="no">Angular 22 SSR · Java 17 · Spring Security 6</span>
+          </figcaption>
+        </figure>
+
+        <div class="diptych-body">
+          <p class="spec-body">{julieta.context}</p>
+          <p class="spec-body spec-body-secondary">{julieta.problem}</p>
+          <ul class="spec-list">
+            {julieta.decisions.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="stack-line mono" translate="no">{julieta.stack.join(' · ')}</p>
+          <div class="diptych-links">
+            {
+              julieta.links.map((link) => (
+                <a class="btn btn-tonal" href={link.href} target="_blank" rel="noopener noreferrer">
+                  <span>{link.label}</span>
+                  <svg class="btn-icon btn-icon-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Case 1: Full-width architectural spread */
+  .case-spread {
+    padding-block-end: clamp(3rem, 6vw, 4.75rem);
+    border-block-end: 1px solid var(--line-strong);
+  }
+
+  .case-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    margin-block-end: var(--space-6);
+  }
+
+  .case-title-block {
+    min-width: 0;
+  }
+
+  .case-name {
+    font-size: clamp(1.625rem, 3vw, 2.35rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+
+  .case-name-md {
+    font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+  }
+
+  .case-category {
+    margin-block-start: var(--space-2);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+  }
+
+  .case-scope {
+    margin-block-start: var(--space-2);
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+
+  .case-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  /* Obsidian exhibition frames for verified dark-mode product captures */
+  .exhibition-plate {
+    background-color: var(--bg-plate);
+    color: var(--ink-on-plate);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 18px 42px rgba(15, 19, 23, 0.14);
+  }
+
+  .plate-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--bg-plate-elevated);
+    border-block-end: 1px solid var(--line-on-plate);
+  }
+
+  .plate-bar-single {
+    padding-block: 0.875rem;
+  }
+
+  .plate-caption-title,
+  .plate-static-title {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink-on-plate);
+  }
+
+  /* Progressive switcher tabs: hidden without JS so zero dead controls render */
+  .plate-tabs {
+    display: none;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  [data-screen-switcher='enhanced'] .plate-tabs {
+    display: flex;
+  }
+
+  [data-screen-switcher='enhanced'] .plate-static-title {
+    display: none;
+  }
+
+  .plate-tab {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--ink-on-plate-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: left;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .plate-tab:hover {
+    color: var(--ink-on-plate);
+    background-color: rgba(242, 245, 247, 0.08);
+  }
+
+  .plate-tab[aria-selected='true'] {
+    background-color: rgba(242, 245, 247, 0.14);
+    color: var(--ink-on-plate);
+    font-weight: 600;
+  }
+
+  .plate-tab:focus-visible {
+    outline-color: #93c5fd;
+  }
+
+  .plate-note {
+    font-size: 0.78125rem;
+    color: #b8c4ce;
+  }
+
+  .plate-stage {
+    padding: clamp(0.625rem, 1.8vw, 1.25rem);
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .plate-panel {
+    margin: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #090d10;
+  }
+
+  [data-screen-switcher='enhanced'] .plate-panel[hidden] {
+    display: none;
+  }
+
+  [data-screen-switcher='enhanced'] .plate-panel:not([hidden]) {
+    animation: plateReveal 240ms var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-screen-switcher='enhanced'] .plate-panel:not([hidden]) {
+      animation: none;
+    }
+  }
+
+  /* Without JS, show both panels side-by-side on desktop, stacked on mobile */
+  [data-screen-switcher]:not([data-screen-switcher='enhanced']) .plate-stage {
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 58rem) {
+    [data-screen-switcher]:not([data-screen-switcher='enhanced']) .plate-stage {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .plate-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* 3-column architectural spec below DoctorChart */
+  .case-spec-grid {
+    display: grid;
+    gap: var(--space-6);
+    margin-block-start: var(--space-8);
+    padding-block-start: var(--space-6);
+    border-block-start: 1px solid var(--line-subtle);
+  }
+
+  @media (min-width: 58rem) {
+    .case-spec-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-8);
+    }
+  }
+
+  .spec-col {
+    min-width: 0;
+  }
+
+  .spec-heading {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink-primary);
+    margin-block-end: var(--space-3);
+  }
+
+  .spec-heading-spaced {
+    margin-block-start: var(--space-6);
+  }
+
+  .spec-body {
+    font-size: 0.9875rem;
+    line-height: 1.64;
+    color: var(--ink-primary);
+    max-width: 62ch;
+  }
+
+  .spec-body-lead {
+    margin-block-start: var(--space-5);
+  }
+
+  .spec-body-secondary {
+    margin-block-start: var(--space-3);
+    color: var(--ink-secondary);
+  }
+
+  .spec-list {
+    display: grid;
+    gap: var(--space-3);
+    color: var(--ink-secondary);
+    font-size: 0.9625rem;
+    line-height: 1.58;
+  }
+
+  .spec-list li {
+    position: relative;
+    padding-inline-start: 1.125rem;
+  }
+
+  .spec-list li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.62em;
+    width: 0.4375rem;
+    height: 1.5px;
+    background-color: var(--accent);
+  }
+
+  .proof-list {
+    display: grid;
+    border-block-start: 1px solid var(--line-subtle);
+  }
+
+  .proof-list li {
+    padding-block: 0.625rem;
+    border-block-end: 1px solid var(--line-subtle);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  .stack-line {
+    margin-block-start: var(--space-5);
+    padding-block-start: var(--space-3);
+    border-block-start: 1px solid var(--line-subtle);
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+  }
+
+  /* Case 2: Pointly asymmetric split (text left, plate right) */
+  .case-split {
+    display: grid;
+    gap: clamp(2rem, 4.5vw, 3.5rem);
+    padding-block: clamp(3rem, 6vw, 4.75rem);
+    border-block-end: 1px solid var(--line-strong);
+    align-items: start;
+  }
+
+  @media (min-width: 60rem) {
+    .case-split {
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.16fr);
+    }
+  }
+
+  .split-media,
+  .split-content {
+    min-width: 0;
+  }
+
+  .split-actions {
+    margin-block-start: var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  /* Responsive architectural flow diagram — legible at 320px and 1440px */
+  .arch-flow {
+    margin: var(--space-4) 0 0;
+    padding: var(--space-4);
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--line-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  .arch-diagram-label {
+    font-size: 0.78125rem;
+    color: var(--ink-muted);
+    margin-block-end: var(--space-3);
+  }
+
+  .flow-steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 28rem) {
+    .flow-steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .flow-steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+  }
+
+  .flow-step {
+    position: relative;
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.7rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-paper);
+    border: 1px solid var(--line-subtle);
+    min-width: 0;
+  }
+
+  .flow-step-accent {
+    background-color: var(--accent-soft);
+    border-color: rgba(29, 78, 216, 0.35);
+  }
+
+  .flow-step-title {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ink-primary);
+    overflow-wrap: anywhere;
+  }
+
+  .flow-step-accent .flow-step-title {
+    color: var(--accent-hover);
+  }
+
+  .flow-step-detail {
+    font-size: 0.78125rem;
+    color: var(--ink-muted);
+  }
+
+  .flow-connector {
+    display: none;
+  }
+
+  @media (min-width: 68rem) {
+    .flow-connector {
+      display: grid;
+      place-items: center;
+      position: absolute;
+      inset-inline-end: -0.75rem;
+      inset-block-start: 50%;
+      transform: translateY(-50%);
+      width: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+  }
+
+  /* Cases 3 & 4: Asymmetric Editorial Diptych */
+  .case-diptych {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 3.5rem);
+    padding-block-start: clamp(3rem, 6vw, 4.75rem);
+  }
+
+  @media (min-width: 56rem) {
+    .case-diptych {
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
+    }
+  }
+
+  .diptych-item {
+    display: grid;
+    align-content: start;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+
+  .diptych-head {
+    min-width: 0;
+  }
+
+  .editorial-plate {
+    margin: 0;
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    display: grid;
+    gap: var(--space-4);
+    color: var(--ink-on-plate);
+  }
+
+  .editorial-plate-warm {
+    background-color: #161311;
+    color: #f4efe8;
+  }
+
+  .editorial-plate-warm .editorial-plate-art {
+    color: #dfb06d;
+  }
+
+  .editorial-plate-mono {
+    background-color: #111418;
+    color: #edf1f5;
+  }
+
+  .editorial-plate-mono .editorial-plate-art {
+    color: #a4bde2;
+  }
+
+  .editorial-plate-top,
+  .editorial-plate-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .editorial-plate-kind,
+  .editorial-plate-loc,
+  .editorial-plate-spec {
+    font-size: 0.78125rem;
+    opacity: 0.86;
+  }
+
+  .editorial-plate-art {
+    width: 100%;
+    height: auto;
+    border-block: 1px solid rgba(255, 255, 255, 0.12);
+    padding-block: var(--space-2);
+  }
+
+  .editorial-plate-title {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .diptych-body {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .diptych-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
+  }
+
+  .availability-note {
+    margin-block-start: var(--space-1);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 30rem) {
+    .case-links .btn,
+    .split-actions .btn,
+    .diptych-links .btn {
+      width: 100%;
+    }
+  }
+</style>

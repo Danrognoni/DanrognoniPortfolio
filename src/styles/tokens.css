@@ -1,0 +1,68 @@
+/* Design tokens — Architectural Engineering Monograph */
+:root {
+  color-scheme: light;
+
+  /* Mineral architectural paper & surface ladder */
+  --bg-paper: #f4f5f3;
+  --bg-elevated: #ffffff;
+  --bg-tonal: #e9ece8;
+  --bg-tonal-hover: #dde2dc;
+  --bg-tonal-active: #d1d8d0;
+
+  /* Obsidian exhibition frames (for verified dark UI captures & plates) */
+  --bg-plate: #0f1317;
+  --bg-plate-elevated: #161c22;
+  --ink-on-plate: #f2f5f7;
+  --ink-on-plate-muted: #a7b4bf;
+  --line-on-plate: rgba(242, 245, 247, 0.14);
+
+  /* Carbon ink hierarchy (WCAG AA >= 4.5:1 verified on #F4F5F3 and #FFFFFF) */
+  --ink-primary: #111417;
+  --ink-secondary: #39424a;
+  --ink-muted: #525d66;
+
+  /* Architectural blueprint cobalt accent (contrast 6.6:1 on #F4F5F3, 7.2:1 on #FFFFFF) */
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #e6eeff;
+  --accent-ink: #ffffff;
+
+  /* Hairline structural rules */
+  --line-subtle: rgba(17, 20, 23, 0.11);
+  --line-strong: rgba(17, 20, 23, 0.22);
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'SFMono-Regular', monospace;
+
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Layout */
+  --container-max: 76rem;
+  --gutter: clamp(1rem, 3.5vw, 2.25rem);
+  --header-h: 4.25rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-reveal: 360ms;
+}

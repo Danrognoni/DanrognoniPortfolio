@@ -1,0 +1,183 @@
+---
+import { EXPERIENCE, PROFILE } from '../data/portfolio';
+---
+
+<section id="experiencia" class="section-band section-anchor" aria-labelledby="experiencia-heading">
+  <div class="wrap exp-grid">
+    <div class="exp-rail">
+      <h2 id="experiencia-heading" class="section-title">Experiencia</h2>
+
+      <div class="exp-identity">
+        <h3 class="exp-company">{EXPERIENCE.company}</h3>
+        <p class="exp-role">{EXPERIENCE.role}</p>
+        <p class="exp-meta mono tabular">
+          <span>{EXPERIENCE.period}</span>
+          <span aria-hidden="true">·</span>
+          <span>{EXPERIENCE.location}</span>
+        </p>
+        <p class="exp-summary">{EXPERIENCE.teamContext}</p>
+
+        <div class="exp-links">
+          <a
+            class="btn btn-tonal"
+            href={PROFILE.links.bycode}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span translate="no">bycode.com.ar</span>
+            <svg class="btn-icon btn-icon-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M8 7h9v9" />
+            </svg>
+          </a>
+          <a
+            class="btn btn-tonal"
+            href={PROFILE.links.bycodeStudio}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span translate="no">studio.bycode.com.ar</span>
+            <svg class="btn-icon btn-icon-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M8 7h9v9" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-tracks">
+      {
+        EXPERIENCE.tracks.map((track) => (
+          <article class="track-row">
+            <h3 class="track-title">{track.title}</h3>
+            <p class="track-summary">{track.summary}</p>
+            <ul class="track-list">
+              {track.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .exp-grid {
+    display: grid;
+    gap: clamp(2.25rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  @media (min-width: 60rem) {
+    .exp-grid {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    }
+  }
+
+  .exp-rail,
+  .exp-tracks {
+    min-width: 0;
+  }
+
+  .exp-identity {
+    margin-block-start: var(--space-6);
+    padding-block-start: var(--space-6);
+    border-block-start: 2px solid var(--ink-primary);
+  }
+
+  .exp-company {
+    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .exp-role {
+    margin-block-start: var(--space-2);
+    font-size: 1.03125rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .exp-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+    margin-block-start: var(--space-3);
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+
+  .exp-summary {
+    margin-block-start: var(--space-5);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+    max-width: 48ch;
+  }
+
+  .exp-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-6);
+  }
+
+  .exp-tracks {
+    display: grid;
+    border-block-start: 1px solid var(--line-strong);
+  }
+
+  .track-row {
+    padding-block: clamp(1.5rem, 3.2vw, 2.25rem);
+    border-block-end: 1px solid var(--line-subtle);
+  }
+
+  .track-title {
+    font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  .track-summary {
+    margin-block-start: var(--space-2);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+    max-width: 60ch;
+  }
+
+  .track-list {
+    display: grid;
+    gap: var(--space-3);
+    margin-block-start: var(--space-4);
+    font-size: 0.96875rem;
+    line-height: 1.6;
+    color: var(--ink-primary);
+  }
+
+  .track-list li {
+    position: relative;
+    padding-inline-start: 1.125rem;
+  }
+
+  .track-list li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.65em;
+    width: 0.4375rem;
+    height: 1.5px;
+    background-color: var(--accent);
+  }
+
+  @media (max-width: 30rem) {
+    .exp-links .btn {
+      width: 100%;
+    }
+  }
+</style>
