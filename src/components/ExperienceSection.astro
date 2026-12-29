@@ -1,7 +1,26 @@
 ---
 import { Image } from 'astro:assets';
 import bycodeDesktop from '../assets/projects/bycode-desktop.png';
-import { EXPERIENCE, PROFILE } from '../data/portfolio';
+import bycodeMobile from '../assets/projects/bycode-mobile.png';
+import demoAlbor from '../assets/projects/demo-albor.png';
+import demoSurco from '../assets/projects/demo-surco.png';
+import demoBruma from '../assets/projects/demo-bruma.png';
+import { EXPERIENCE, PROFILE, STUDIO_DEMOS, STUDIO_DEMOS_NOTE } from '../data/portfolio';
+
+const demoImages = {
+  albor: {
+    src: demoAlbor,
+    alt: 'Captura real de la demo interactiva Clínica Albor creada por ByCode Studio para el rubro salud y consultorios.',
+  },
+  surco: {
+    src: demoSurco,
+    alt: 'Captura real de la demo interactiva Estudio Surco creada por ByCode Studio para arquitectura y servicios profesionales.',
+  },
+  bruma: {
+    src: demoBruma,
+    alt: 'Captura real de la demo interactiva Tostadero Bruma creada por ByCode Studio para gastronomía y catálogo filtrable.',
+  },
+} as const;
 ---
 
 <section id="experiencia" class="chapter-bycode section-anchor" aria-labelledby="experiencia-heading">
@@ -19,14 +38,14 @@ import { EXPERIENCE, PROFILE } from '../data/portfolio';
 
         <div class="bycode-links">
           <a class="btn btn-light" href={PROFILE.links.bycode} target="_blank" rel="noopener noreferrer">
-            <span translate="no">bycode.com.ar</span>
+            <span>Visitar bycode.com.ar</span>
             <svg class="btn-icon btn-icon-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17 17 7" />
               <path d="M8 7h9v9" />
             </svg>
           </a>
           <a class="btn btn-dark-tonal" href={PROFILE.links.bycodeStudio} target="_blank" rel="noopener noreferrer">
-            <span translate="no">studio.bycode.com.ar</span>
+            <span>Visitar studio.bycode.com.ar</span>
             <svg class="btn-icon btn-icon-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17 17 7" />
               <path d="M8 7h9v9" />
@@ -35,16 +54,107 @@ import { EXPERIENCE, PROFILE } from '../data/portfolio';
         </div>
       </div>
 
-      <figure class="bycode-visual screen-frame scroll-unveil">
-        <Image
-          src={bycodeDesktop}
-          alt="Captura real del sitio de ByCode Software mostrando el ecosistema unificado de Pointly, DoctorChart y ByCode Studio."
-          widths={[560, 960, 1400]}
-          sizes="(max-width: 960px) 94vw, 620px"
-          quality={82}
-          loading="lazy"
-        />
-      </figure>
+      <!-- Real desktop + floating mobile captures of bycode.com.ar -->
+      <div class="bycode-stage">
+        <figure class="bycode-visual screen-frame scroll-unveil">
+          <Image
+            src={bycodeDesktop}
+            alt="Captura real del sitio de ByCode Software mostrando el ecosistema unificado de Pointly, DoctorChart y ByCode Studio."
+            widths={[560, 960, 1400]}
+            sizes="(max-width: 960px) 94vw, 660px"
+            quality={82}
+            loading="lazy"
+          />
+        </figure>
+        <figure class="bycode-phone scroll-parallax" aria-label="Versión móvil real de bycode.com.ar">
+          <div class="phone-bezel">
+            <div class="phone-screen">
+              <Image
+                src={bycodeMobile}
+                alt="Captura móvil real de ByCode Software presentando productos propios y desarrollo a medida."
+                widths={[300, 480]}
+                sizes="(max-width: 960px) 200px, 210px"
+                quality={82}
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <figcaption class="bycode-phone-cap mono">bycode.com.ar · Móvil real</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Real interactive demos showcase from bycode.com.ar / studio.bycode.com.ar -->
+    <div id="demos-studio" class="demos-section section-anchor">
+      <div class="demos-head">
+        <div class="demos-head-copy">
+          <h3 class="demos-title">Demostraciones interactivas reales en studio.bycode.com.ar</h3>
+          <p class="demos-subtitle">
+            Tres sitios completos de rubros distintos creados por ByCode Studio para evaluar diseño, velocidad e interacción antes de cotizar.
+          </p>
+        </div>
+        <a
+          class="btn btn-dark-tonal demos-all-link"
+          href={PROFILE.links.bycodeStudio}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Ver sitio completo de Studio</span>
+          <svg class="btn-icon btn-icon-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7" />
+            <path d="M8 7h9v9" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="demos-grid">
+        {
+          STUDIO_DEMOS.map((demo) => {
+            const media = demoImages[demo.id as keyof typeof demoImages];
+            return (
+              <article class="demo-card">
+                <a
+                  class="demo-media-link"
+                  href={demo.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Abrir demo interactiva ${demo.name} en ByCode Studio`}
+                >
+                  <Image
+                    src={media.src}
+                    alt={media.alt}
+                    widths={[440, 760, 1080]}
+                    sizes="(max-width: 768px) 92vw, 390px"
+                    quality={82}
+                    loading="lazy"
+                    class="demo-img"
+                  />
+                </a>
+
+                <div class="demo-body">
+                  <p class="demo-sector mono">{demo.sector}</p>
+                  <h4 class="demo-name">{demo.name}</h4>
+                  <p class="demo-desc">{demo.description}</p>
+                  <a
+                    class="demo-cta"
+                    href={demo.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Abrir demo en Studio</span>
+                    <svg class="btn-icon btn-icon-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7" />
+                      <path d="M8 7h9v9" />
+                    </svg>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <p class="demos-note">{STUDIO_DEMOS_NOTE}</p>
     </div>
 
     <div class="bycode-tracks">
@@ -77,18 +187,18 @@ import { EXPERIENCE, PROFILE } from '../data/portfolio';
 
   .bycode-top {
     display: grid;
-    gap: clamp(2rem, 5vw, 4rem);
+    gap: clamp(2.25rem, 5vw, 4rem);
     align-items: center;
   }
 
-  @media (min-width: 60rem) {
+  @media (min-width: 62rem) {
     .bycode-top {
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
     }
   }
 
   .bycode-copy,
-  .bycode-visual {
+  .bycode-stage {
     min-width: 0;
   }
 
@@ -132,15 +242,189 @@ import { EXPERIENCE, PROFILE } from '../data/portfolio';
     margin-block-start: var(--space-6);
   }
 
+  /* Desktop + Floating Mobile stage for bycode.com.ar */
+  .bycode-stage {
+    display: grid;
+    gap: var(--space-5);
+    align-items: end;
+  }
+
   .bycode-visual {
     margin: 0;
-    transition: transform var(--dur-base) var(--ease-expo);
+  }
+
+  .bycode-phone {
+    margin: 0;
+    justify-self: center;
+    width: min(100%, 14rem);
+    display: grid;
+    gap: var(--space-2);
+    z-index: 3;
+  }
+
+  .bycode-phone-cap {
+    text-align: center;
+    font-size: 0.78125rem;
+    color: var(--ink-light-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .bycode-stage {
+      grid-template-columns: minmax(0, 1fr) 12.75rem;
+      gap: 0;
+    }
+
+    .bycode-phone {
+      width: 13.75rem;
+      margin-inline-start: -2.25rem;
+      margin-block-end: -0.75rem;
+    }
+  }
+
+  /* Interactive Studio Demos Showcase */
+  .demos-section {
+    margin-block-start: clamp(3.5rem, 7vw, 5.5rem);
+    padding-block-start: clamp(2.5rem, 5vw, 3.75rem);
+    border-block-start: 1px solid var(--line-dark);
+  }
+
+  .demos-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    margin-block-end: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  .demos-head-copy {
+    min-width: 0;
+    max-width: 44rem;
+  }
+
+  .demos-title {
+    font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+    font-weight: 700;
+    letter-spacing: -0.024em;
+    line-height: 1.12;
+    color: #ffffff;
+  }
+
+  .demos-subtitle {
+    margin-block-start: var(--space-2);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink-light-secondary);
+  }
+
+  .demos-grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 56rem) {
+    .demos-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+  }
+
+  .demo-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--stage-bycode-surface);
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.34),
+      0 0 0 1px rgba(244, 246, 248, 0.1);
+    transition:
+      transform var(--dur-base) var(--ease-expo),
+      background-color var(--dur-fast) var(--ease-out);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .bycode-visual:hover {
-      transform: translateY(-4px);
+    .demo-card:hover {
+      transform: translateY(-5px);
+      background-color: #161c2e;
     }
+
+    .demo-card:hover .demo-img {
+      transform: scale(1.03);
+    }
+  }
+
+  .demo-media-link {
+    display: block;
+    overflow: hidden;
+    background-color: #0b0e15;
+    border-block-end: 1px solid var(--line-dark);
+  }
+
+  .demo-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 420ms var(--ease-expo);
+  }
+
+  .demo-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: var(--space-5);
+    min-width: 0;
+  }
+
+  .demo-sector {
+    font-size: 0.78125rem;
+    color: var(--accent-bycode);
+  }
+
+  .demo-name {
+    margin-block-start: var(--space-2);
+    font-size: 1.3125rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+  }
+
+  .demo-desc {
+    margin-block-start: var(--space-2);
+    flex: 1;
+    font-size: 0.9625rem;
+    line-height: 1.58;
+    color: var(--ink-light-secondary);
+  }
+
+  .demo-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    margin-block-start: var(--space-4);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    align-self: flex-start;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .demo-cta:hover {
+    color: var(--accent-clinical);
+  }
+
+  .demo-cta:hover .btn-icon-shift {
+    transform: translate(2.5px, -2.5px);
+  }
+
+  .demos-note {
+    margin-block-start: var(--space-5);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ink-light-muted);
   }
 
   /* Architectural horizontal engineering tracks */
@@ -217,8 +501,16 @@ import { EXPERIENCE, PROFILE } from '../data/portfolio';
   }
 
   @media (max-width: 30rem) {
-    .bycode-links .btn {
+    .bycode-links .btn,
+    .demos-all-link {
       width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo-card,
+    .demo-img {
+      transition: none;
     }
   }
 </style>

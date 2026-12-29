@@ -24,6 +24,14 @@ export interface ProjectCaseStudy {
   links: ProjectLink[];
 }
 
+export interface StudioDemo {
+  id: string;
+  name: string;
+  sector: string;
+  description: string;
+  href: string;
+}
+
 export interface ExperienceTrack {
   title: string;
   summary: string;
@@ -194,6 +202,36 @@ export const PROJECTS: readonly ProjectCaseStudy[] = [
     ],
   },
 ] as const;
+
+export const STUDIO_DEMOS: readonly StudioDemo[] = [
+  {
+    id: 'albor',
+    name: 'Clínica Albor',
+    sector: 'Demo interactiva · Salud y consultorios',
+    description:
+      'Lectura clínica serena, especialidades y solicitud guiada de turnos sin fricción.',
+    href: 'https://studio.bycode.com.ar/demos/salud',
+  },
+  {
+    id: 'surco',
+    name: 'Estudio Surco',
+    sector: 'Demo interactiva · Servicios profesionales',
+    description:
+      'Composición editorial en carbón y caliza con fichas de proyectos explorables.',
+    href: 'https://studio.bycode.com.ar/demos/profesional',
+  },
+  {
+    id: 'bruma',
+    name: 'Tostadero Bruma',
+    sector: 'Demo interactiva · Gastronomía y catálogo',
+    description:
+      'Carta filtrable sin recarga, precios tabulares y consulta directa por producto.',
+    href: 'https://studio.bycode.com.ar/demos/gastronomia',
+  },
+] as const;
+
+export const STUDIO_DEMOS_NOTE =
+  'Nota: Clínica Albor, Estudio Surco y Tostadero Bruma son demostraciones interactivas diseñadas por ByCode Studio para mostrar capacidades reales de desarrollo.';
 
 export const EXPERIENCE = {
   company: 'ByCode Software & ByCode Studio',
