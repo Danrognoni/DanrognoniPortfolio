@@ -1,35 +1,49 @@
-/* Design tokens — Architectural Engineering Monograph */
+/* Design tokens — Cinematic Architectural Exhibition (Alternating Dark/Light Chapters) */
 :root {
-  color-scheme: light;
+  color-scheme: dark light;
 
-  /* Mineral architectural paper & surface ladder */
-  --bg-paper: #f4f5f3;
+  /* Dark Obsidian Stages (Hero, DoctorChart, Julieta, ByCode) */
+  --stage-obsidian: #090b0f;
+  --stage-obsidian-elevated: #12161f;
+  --stage-clinical: #061012;
+  --stage-clinical-surface: #0c1b1e;
+  --stage-gallery: #12110e;
+  --stage-gallery-surface: #1b1915;
+  --stage-bycode: #0a0c13;
+  --stage-bycode-surface: #121624;
+
+  --ink-light: #f4f6f8;
+  --ink-light-secondary: #b9c3ce;
+  --ink-light-muted: #8f9ca9;
+  --line-dark: rgba(244, 246, 248, 0.13);
+  --line-dark-strong: rgba(244, 246, 248, 0.24);
+  --tonal-dark: rgba(244, 246, 248, 0.08);
+  --tonal-dark-hover: rgba(244, 246, 248, 0.15);
+  --tonal-dark-active: rgba(244, 246, 248, 0.2);
+
+  /* Light Daylight Paper Chapters (Pointly, Capabilities, Education, Contact) */
+  --bg-paper: #f4f5f2;
   --bg-elevated: #ffffff;
-  --bg-tonal: #e9ece8;
-  --bg-tonal-hover: #dde2dc;
-  --bg-tonal-active: #d1d8d0;
+  --bg-tonal: #e6e9e4;
+  --bg-tonal-hover: #dae0d8;
+  --bg-tonal-active: #ced5cc;
 
-  /* Obsidian exhibition frames (for verified dark UI captures & plates) */
-  --bg-plate: #0f1317;
-  --bg-plate-elevated: #161c22;
-  --ink-on-plate: #f2f5f7;
-  --ink-on-plate-muted: #a7b4bf;
-  --line-on-plate: rgba(242, 245, 247, 0.14);
+  --ink-primary: #101317;
+  --ink-secondary: #374049;
+  --ink-muted: #525d67;
+  --line-subtle: rgba(16, 19, 23, 0.11);
+  --line-strong: rgba(16, 19, 23, 0.22);
 
-  /* Carbon ink hierarchy (WCAG AA >= 4.5:1 verified on #F4F5F3 and #FFFFFF) */
-  --ink-primary: #111417;
-  --ink-secondary: #39424a;
-  --ink-muted: #525d66;
-
-  /* Architectural blueprint cobalt accent (contrast 6.6:1 on #F4F5F3, 7.2:1 on #FFFFFF) */
-  --accent: #1d4ed8;
-  --accent-hover: #1e40af;
-  --accent-soft: #e6eeff;
-  --accent-ink: #ffffff;
-
-  /* Hairline structural rules */
-  --line-subtle: rgba(17, 20, 23, 0.11);
-  --line-strong: rgba(17, 20, 23, 0.22);
+  /* Chapter Accents — WCAG AA verified against their respective surfaces */
+  --accent-hero: #60a5fa;
+  --accent-clinical: #5eead4;
+  --accent-clinical-ink: #04221f;
+  --accent-cobalt: #1d4ed8;
+  --accent-cobalt-hover: #1e40af;
+  --accent-cobalt-soft: #e6eeff;
+  --accent-gallery: #e5d2b5;
+  --accent-gallery-ink: #171410;
+  --accent-bycode: #818cf8;
 
   /* Typography */
   --font-display: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -51,18 +65,20 @@
   --space-24: 6rem;
 
   /* Radii */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-phone: 28px;
 
   /* Layout */
-  --container-max: 76rem;
-  --gutter: clamp(1rem, 3.5vw, 2.25rem);
-  --header-h: 4.25rem;
+  --container-max: 80rem;
+  --gutter: clamp(1rem, 3.6vw, 2.5rem);
+  --header-h: 4.375rem;
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast: 140ms;
-  --dur-base: 220ms;
-  --dur-reveal: 360ms;
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-slow: 620ms;
 }

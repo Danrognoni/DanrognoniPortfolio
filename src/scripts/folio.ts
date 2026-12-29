@@ -1,5 +1,5 @@
-/* Minimal progressive-enhancement interactions (< 1 KB gzip).
- * All essential content, links, project captures, and mobile menu work cleanly without JS.
+/* Minimal progressive-enhancement interactions (~1.2 KB gzip).
+ * All essential content, real screenshots, links, and mobile menu work cleanly without JS.
  */
 
 const root = document.documentElement;
@@ -32,7 +32,53 @@ if (navDrawer) {
   });
 }
 
-// 2. DoctorChart / TurnosMédicos accessible exhibition switcher
+// 2. Hero Layered Exhibition Deck (3 real production captures)
+const heroDeck = document.querySelector<HTMLElement>('[data-hero-deck]');
+if (heroDeck) {
+  const cards = Array.from(heroDeck.querySelectorAll<HTMLElement>('[data-deck-card]'));
+  const triggers = Array.from(heroDeck.querySelectorAll<HTMLButtonElement>('[data-deck-trigger]'));
+  const count = cards.length;
+
+  const setActiveDeck = (activeIndex: number, focusTrigger = false) => {
+    heroDeck.dataset.active = String(activeIndex);
+
+    cards.forEach((card, i) => {
+      const pos = (i - activeIndex + count) % count;
+      card.dataset.pos = String(pos);
+      const isFront = pos === 0;
+      card.setAttribute('aria-hidden', isFront ? 'false' : 'true');
+      const link = card.querySelector<HTMLAnchorElement>('a');
+      if (link) link.tabIndex = isFront ? 0 : -1;
+    });
+
+    triggers.forEach((btn, i) => {
+      const selected = i === activeIndex;
+      btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+      btn.tabIndex = selected ? 0 : -1;
+      if (selected && focusTrigger) btn.focus();
+    });
+  };
+
+  if (count > 0 && triggers.length === count) {
+    triggers.forEach((btn, index) => {
+      btn.addEventListener('click', () => setActiveDeck(index));
+      btn.addEventListener('keydown', (event) => {
+        let next = -1;
+        if (event.key === 'ArrowRight') next = (index + 1) % count;
+        else if (event.key === 'ArrowLeft') next = (index - 1 + count) % count;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = count - 1;
+
+        if (next !== -1) {
+          event.preventDefault();
+          setActiveDeck(next, true);
+        }
+      });
+    });
+  }
+}
+
+// 3. DoctorChart / TurnosMédicos 3-screen accessible exhibition switcher
 const switcher = document.querySelector<HTMLElement>('[data-screen-switcher]');
 if (switcher) {
   const tabs = Array.from(switcher.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
@@ -76,7 +122,7 @@ if (switcher) {
   }
 }
 
-// 3. Copy email with polite live-region announcement and safe timer cancellation
+// 4. Copy email with polite live-region announcement and safe timer cancellation
 const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-email]');
 if (copyButton) {
   const email = copyButton.dataset.copyEmail ?? '';

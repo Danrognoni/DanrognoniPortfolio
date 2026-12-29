@@ -1,30 +1,59 @@
 ---
+import { Image } from 'astro:assets';
+import doctorChartImg from '../assets/projects/doctorchart-desktop.png';
+import pointlyImg from '../assets/projects/pointly-desktop.png';
+import julietaImg from '../assets/projects/julieta-desktop.png';
 import { PROFILE, PROJECTS } from '../data/portfolio';
 import { withBase } from '../utils/url';
 
 const cvUrl = withBase(PROFILE.cvHref);
+
+const deckItems = [
+  {
+    project: PROJECTS[0],
+    image: doctorChartImg,
+    alt: 'DoctorChart — Captura real del espacio clínico con curvas pediátricas OMS de demostración.',
+    tag: 'SaaS EHR · Producción',
+  },
+  {
+    project: PROJECTS[1],
+    image: pointlyImg,
+    alt: 'Pointly — Captura real de billetera QR y fidelización con ejemplo comercial.',
+    tag: 'SaaS Billetera QR · Producción',
+  },
+  {
+    project: PROJECTS[2],
+    image: julietaImg,
+    alt: 'Julieta Photography — Captura real de portada fotográfica editorial y CMS in-situ.',
+    tag: 'Editorial SSR · En vivo',
+  },
+] as const;
 ---
 
-<section id="inicio" class="masthead section-anchor">
-  <div class="wrap masthead-grid">
-    <div class="masthead-copy hero-enter">
-      <h1 class="masthead-name">{PROFILE.name}</h1>
-      <p class="masthead-role">
-        <span>{PROFILE.role}</span>
-        <span class="role-sep" aria-hidden="true">·</span>
-        <span class="role-affil">{PROFILE.affiliation}</span>
-      </p>
-      <p class="masthead-summary">{PROFILE.headlineSummary}</p>
+<section id="inicio" class="hero-stage section-anchor">
+  <div class="wrap hero-grid">
+    <div class="hero-editorial">
+      <h1 class="hero-display">
+        <span class="hero-line hero-mask-1">{PROFILE.firstName} </span><span class="hero-line hero-line-accent hero-mask-2">{PROFILE.lastName}</span>
+      </h1>
 
-      <div class="masthead-actions">
-        <a class="btn btn-primary" href="#proyectos">
-          <span>Explorar proyectos</span>
-          <svg class="btn-icon btn-icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <p class="hero-role hero-lift-1">
+        <span>{PROFILE.role}</span>
+        <span class="role-dot" aria-hidden="true">·</span>
+        <span class="role-sub">{PROFILE.affiliation}</span>
+      </p>
+
+      <p class="hero-summary hero-lift-1">{PROFILE.headlineSummary}</p>
+
+      <div class="hero-actions hero-lift-2">
+        <a class="btn btn-light" href="#obra">
+          <span>Explorar obra</span>
+          <svg class="btn-icon btn-icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 5v14" />
             <path d="m18 13-6 6-6-6" />
           </svg>
         </a>
-        <a class="btn btn-tonal" href={cvUrl} download>
+        <a class="btn btn-dark-tonal" href={cvUrl} download>
           <span>{PROFILE.cvLabel}</span>
           <svg class="btn-icon btn-icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 4v12" />
@@ -32,111 +61,160 @@ const cvUrl = withBase(PROFILE.cvHref);
             <path d="M5 20h14" />
           </svg>
         </a>
-        <a class="btn-link" href="#contacto">
+        <a class="btn-text-dark" href="#contacto">
           <span>Contacto directo</span>
         </a>
       </div>
-    </div>
 
-    <aside class="folio-index hero-enter-delayed" aria-label="Índice de sistemas destacados">
-      <div class="folio-index-head">
-        <h2 class="folio-index-title">Sistemas seleccionados</h2>
-        <span class="folio-index-meta mono tabular">4 casos</span>
-      </div>
-
-      <ol class="folio-list">
-        {
-          PROJECTS.map((project) => (
-            <li class="folio-item">
-              <a class="folio-link" href={`#${project.id}`}>
-                <span class="folio-link-main">
-                  <span class="folio-project-name">{project.name}</span>
-                  <span class="folio-project-spec mono">{project.indexSummary}</span>
-                </span>
-                <svg class="folio-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14" />
-                  <path d="m13 6 6 6-6 6" />
-                </svg>
-              </a>
-            </li>
-          ))
-        }
-      </ol>
-
-      <dl class="folio-facts">
-        <div class="folio-fact-row">
+      <dl class="hero-meta hero-lift-2">
+        <div>
           <dt>Base</dt>
           <dd class="tabular">{PROFILE.location}</dd>
         </div>
-        <div class="folio-fact-row">
-          <dt>Modalidad</dt>
+        <div>
+          <dt>Disponibilidad</dt>
           <dd>{PROFILE.availability}</dd>
         </div>
       </dl>
-    </aside>
+    </div>
+
+    <!-- Interactive Layered Exhibition Deck of 3 real production captures -->
+    <div class="hero-deck hero-lift-2" data-hero-deck data-active="0">
+      <div class="deck-viewport">
+        {
+          deckItems.map((item, index) => (
+            <figure
+              class="deck-card"
+              data-deck-card={index}
+              data-pos={index}
+              aria-hidden={index === 0 ? 'false' : 'true'}
+            >
+              <a
+                class="deck-card-link"
+                href={`#${item.project.id}`}
+                tabindex={index === 0 ? 0 : -1}
+                aria-label={`Ir al caso de estudio ${item.project.name}`}
+              >
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  widths={[520, 820, 1180]}
+                  sizes="(max-width: 960px) 92vw, 640px"
+                  quality={82}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={index === 0 ? 'high' : 'auto'}
+                  class="deck-image"
+                />
+                <figcaption class="deck-caption">
+                  <span class="deck-caption-left">
+                    <span class="deck-caption-name">{item.project.name}</span>
+                    <span class="deck-caption-spec mono">{item.project.deckSummary}</span>
+                  </span>
+                  <span class="deck-caption-go" aria-hidden="true">
+                    Ver caso →
+                  </span>
+                </figcaption>
+              </a>
+            </figure>
+          ))
+        }
+      </div>
+
+      <div class="deck-controls" role="tablist" aria-label="Vista previa rápida de sistemas en producción">
+        {
+          deckItems.map((item, index) => (
+            <button
+              type="button"
+              role="tab"
+              class="deck-tab"
+              data-deck-trigger={index}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              tabindex={index === 0 ? 0 : -1}
+            >
+              <span class="deck-tab-name">{item.project.shortName}</span>
+              <span class="deck-tab-tag mono">{item.tag}</span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
   </div>
 </section>
 
 <style>
-  .masthead {
-    padding-block: clamp(1.75rem, 5.5vw, 5rem) clamp(2.5rem, 6vw, 5.25rem);
+  .hero-stage {
+    background-color: var(--stage-obsidian);
+    color: var(--ink-light);
+    padding-block: clamp(2rem, 5.5vw, 4.75rem) clamp(3.25rem, 7vw, 6rem);
+    border-block-end: 1px solid var(--line-dark);
   }
 
-  .masthead-grid {
+  .hero-grid {
     display: grid;
-    gap: clamp(2.25rem, 5vw, 3.75rem);
-    align-items: start;
+    gap: clamp(2.25rem, 5vw, 4rem);
+    align-items: center;
   }
 
   @media (min-width: 62rem) {
-    .masthead-grid {
-      grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
-      gap: clamp(2.5rem, 4.5vw, 4.5rem);
+    .hero-grid {
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      min-height: calc(100svh - var(--header-h) - 6rem);
     }
   }
 
-  .masthead-copy {
+  .hero-editorial {
     min-width: 0;
   }
 
-  .masthead-name {
-    font-size: clamp(2.65rem, 6.6vw, 5.2rem);
+  .hero-display {
+    display: grid;
+    gap: 0.02em;
+    font-size: clamp(3.1rem, 8.2vw, 6rem);
     font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 0.96;
+    line-height: 0.92;
+    letter-spacing: -0.038em;
+    color: #ffffff;
   }
 
-  .masthead-role {
+  .hero-line {
+    display: block;
+  }
+
+  .hero-line-accent {
+    color: var(--ink-light-secondary);
+  }
+
+  .hero-role {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.375rem 0.625rem;
-    margin-block-start: var(--space-4);
+    gap: 0.3rem 0.6rem;
+    margin-block-start: var(--space-5);
     font-family: var(--font-display);
     font-size: clamp(1.125rem, 2vw, 1.4375rem);
     font-weight: 600;
     letter-spacing: -0.015em;
-    color: var(--ink-primary);
+    color: var(--ink-light);
   }
 
-  .role-sep {
-    color: var(--accent);
+  .role-dot {
+    color: var(--accent-clinical);
   }
 
-  .role-affil {
-    color: var(--ink-secondary);
+  .role-sub {
+    color: var(--ink-light-muted);
     font-weight: 500;
   }
 
-  .masthead-summary {
-    margin-block-start: var(--space-6);
-    max-width: 56ch;
-    font-size: clamp(1.03125rem, 1.35vw, 1.15625rem);
+  .hero-summary {
+    margin-block-start: var(--space-5);
+    max-width: 54ch;
+    font-size: clamp(1rem, 1.3vw, 1.125rem);
     line-height: 1.66;
-    color: var(--ink-secondary);
+    color: var(--ink-light-secondary);
   }
 
-  .masthead-actions {
+  .hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -144,117 +222,242 @@ const cvUrl = withBase(PROFILE.cvHref);
     margin-block-start: var(--space-8);
   }
 
-  /* Linked architectural index */
-  .folio-index {
-    min-width: 0;
-    border-block-start: 2px solid var(--ink-primary);
-    padding-block-start: var(--space-4);
-  }
-
-  .folio-index-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-4);
-    padding-block-end: var(--space-3);
-    border-block-end: 1px solid var(--line-subtle);
-  }
-
-  .folio-index-title {
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-
-  .folio-index-meta {
-    font-size: 0.8125rem;
-    color: var(--ink-muted);
-  }
-
-  .folio-item {
-    border-block-end: 1px solid var(--line-subtle);
-  }
-
-  .folio-link {
+  .hero-meta {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
     gap: var(--space-3);
-    min-height: 3.75rem;
-    padding-block: 0.75rem;
-    padding-inline: 0.25rem;
-    text-decoration: none;
-    transition: background-color var(--dur-fast) var(--ease-out);
-  }
-
-  .folio-link:hover {
-    background-color: var(--bg-tonal);
-  }
-
-  .folio-link-main {
-    display: grid;
-    gap: 0.2rem;
-    min-width: 0;
-  }
-
-  .folio-project-name {
-    font-family: var(--font-display);
-    font-size: 1.0625rem;
-    font-weight: 600;
-    color: var(--ink-primary);
-    letter-spacing: -0.01em;
-  }
-
-  .folio-project-spec {
-    font-size: 0.8125rem;
-    color: var(--ink-muted);
-    overflow-wrap: anywhere;
-  }
-
-  .folio-arrow {
-    width: 1.125rem;
-    height: 1.125rem;
-    color: var(--ink-muted);
-    flex-shrink: 0;
-    transition:
-      transform var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out);
-  }
-
-  .folio-link:hover .folio-arrow {
-    color: var(--accent);
-    transform: translateX(3px);
-  }
-
-  .folio-facts {
-    display: grid;
-    gap: var(--space-2);
-    margin: var(--space-4) 0 0;
-    padding-block-start: var(--space-1);
+    margin: var(--space-8) 0 0;
+    padding-block-start: var(--space-5);
+    border-block-start: 1px solid var(--line-dark);
     font-size: 0.875rem;
   }
 
-  .folio-fact-row {
-    display: grid;
-    grid-template-columns: 5.75rem minmax(0, 1fr);
-    gap: var(--space-3);
-    align-items: baseline;
+  @media (min-width: 34rem) {
+    .hero-meta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
   }
 
-  .folio-fact-row dt {
-    color: var(--ink-muted);
-    font-weight: 600;
+  .hero-meta dt {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-light-muted);
+    margin-block-end: 0.25rem;
   }
 
-  .folio-fact-row dd {
+  .hero-meta dd {
     margin: 0;
-    color: var(--ink-primary);
+    color: var(--ink-light);
+    font-weight: 500;
+  }
+
+  /* Layered Exhibition Deck */
+  .hero-deck {
+    min-width: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .deck-viewport {
+    position: relative;
+    display: grid;
+    perspective: 1400px;
+    padding-block-start: 0;
+    padding-inline-end: 0;
+  }
+
+  @media (min-width: 62rem) {
+    .deck-viewport {
+      padding-block-start: 1.75rem;
+      padding-inline-end: 1.75rem;
+    }
+  }
+
+  .deck-card {
+    grid-area: 1 / 1;
+    margin: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: #10141c;
+    box-shadow:
+      0 28px 68px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(255, 255, 255, 0.12);
+    transition:
+      transform 520ms var(--ease-expo),
+      opacity 420ms var(--ease-out),
+      filter 420ms var(--ease-out);
+  }
+
+  /* Mobile: clean full-width swap, zero overlapping clutter */
+  .deck-card[data-pos='0'] {
+    position: relative;
+    z-index: 3;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    pointer-events: auto;
+  }
+
+  .deck-card[data-pos='1'],
+  .deck-card[data-pos='2'] {
+    z-index: 1;
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.98);
+    pointer-events: none;
+  }
+
+  /* Desktop: genuine 3-layer architectural perspective stack */
+  @media (min-width: 62rem) {
+    .deck-card[data-pos='0'] {
+      z-index: 3;
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotateY(-2deg) scale(1);
+      filter: brightness(1);
+    }
+
+    .deck-card[data-pos='1'] {
+      z-index: 2;
+      opacity: 0.72;
+      transform: translate3d(18px, -16px, -60px) rotateY(-2.5deg) scale(0.96);
+      filter: brightness(0.68);
+      pointer-events: none;
+    }
+
+    .deck-card[data-pos='2'] {
+      z-index: 1;
+      opacity: 0.44;
+      transform: translate3d(34px, -30px, -120px) rotateY(-3deg) scale(0.92);
+      filter: brightness(0.45);
+      pointer-events: none;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .deck-card[data-pos='0']:hover {
+      transform: translate3d(0, -4px, 0) rotateY(0deg) scale(1.008);
+    }
+  }
+
+  .deck-card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .deck-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .deck-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 0.9rem 1.1rem;
+    background-color: #11151d;
+    border-block-start: 1px solid var(--line-dark);
+  }
+
+  .deck-caption-left {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .deck-caption-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .deck-caption-spec {
+    font-size: 0.78125rem;
+    color: var(--ink-light-muted);
     overflow-wrap: anywhere;
   }
 
+  .deck-caption-go {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent-clinical);
+    white-space: nowrap;
+  }
+
+  /* Deck controls — hidden without JS so zero inert buttons render */
+  .deck-controls {
+    display: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  :global(.js-enhanced) .deck-controls {
+    display: grid;
+  }
+
+  .deck-tab {
+    display: grid;
+    gap: 0.15rem;
+    align-content: center;
+    text-align: left;
+    min-height: 3.25rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background-color: var(--tonal-dark);
+    color: var(--ink-light-secondary);
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+
+  .deck-tab:hover {
+    background-color: var(--tonal-dark-hover);
+    color: #ffffff;
+  }
+
+  .deck-tab[aria-selected='true'] {
+    background-color: rgba(244, 246, 248, 0.17);
+    color: #ffffff;
+    box-shadow: inset 0 -2px 0 var(--accent-clinical);
+  }
+
+  .deck-tab-name {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .deck-tab-tag {
+    font-size: 0.72rem;
+    color: var(--ink-light-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .deck-tab[aria-selected='true'] .deck-tab-tag {
+    color: var(--ink-light-secondary);
+  }
+
+  @media (max-width: 24rem) {
+    .deck-controls {
+      grid-template-columns: 1fr;
+    }
+  }
+
   @media (max-width: 30rem) {
-    .masthead-actions .btn {
+    .hero-actions .btn {
       width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .deck-card {
+      transition: opacity 150ms linear;
     }
   }
 </style>

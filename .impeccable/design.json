@@ -1,121 +1,77 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-29T19:58:00Z",
-  "title": "Design System: Dante Rognoni — Engineering Monograph",
+  "generatedAt": "2026-12-29T20:22:00Z",
+  "title": "Design System: Dante Rognoni — Cinematic Architectural Exhibition",
   "extensions": {
     "colorMeta": {
-      "paper": {
-        "role": "neutral",
-        "displayName": "Mineral Paper",
-        "canonical": "#f4f5f3",
-        "tonalRamp": ["#111417", "#2b3238", "#525d66", "#838e96", "#b6beb7", "#dde2dc", "#e9ece8", "#f4f5f3"]
-      },
-      "accent": {
-        "role": "primary",
-        "displayName": "Blueprint Cobalt",
-        "canonical": "#1d4ed8",
-        "tonalRamp": ["#0f235c", "#17317f", "#1e40af", "#1d4ed8", "#3b6df0", "#7ba0f7", "#bfd4fc", "#e6eeff"]
-      },
-      "plate": {
-        "role": "neutral",
-        "displayName": "Obsidian Plate",
-        "canonical": "#0f1317",
-        "tonalRamp": ["#090d10", "#0f1317", "#161c22", "#242d36", "#465361", "#7b8a99", "#b8c4ce", "#f2f5f7"]
-      }
+      "obsidian": { "role": "neutral", "displayName": "Obsidian Stage", "canonical": "#090b0f", "tonalRamp": ["#06070a", "#090b0f", "#12161f", "#1e2533", "#475569", "#8f9ca9", "#b9c3ce", "#f4f6f8"] },
+      "accent-clinical": { "role": "primary", "displayName": "Clinical Mint", "canonical": "#5eead4", "tonalRamp": ["#04221f", "#0b463f", "#0f766e", "#14b8a6", "#2dd4bf", "#5eead4", "#99f6e4", "#ccfbf1"] },
+      "accent-cobalt": { "role": "primary", "displayName": "Blueprint Cobalt", "canonical": "#1d4ed8", "tonalRamp": ["#0f235c", "#17317f", "#1e40af", "#1d4ed8", "#3b6df0", "#7ba0f7", "#bfd4fc", "#e6eeff"] },
+      "accent-gallery": { "role": "primary", "displayName": "Fine-Art Sand", "canonical": "#e5d2b5", "tonalRamp": ["#171410", "#3a3226", "#6b5c47", "#9a866a", "#c5b090", "#e5d2b5", "#f3e6d1", "#faf4eb"] }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Masthead name only." },
-      "headline": { "displayName": "Headline", "purpose": "Section headings without eyebrows." },
-      "title": { "displayName": "Title", "purpose": "Case study and track headings." },
-      "body": { "displayName": "Body", "purpose": "Editorial and engineering narrative (max 62ch)." },
-      "label": { "displayName": "Mono Spec", "purpose": "Stack readouts, dates, versions, and URLs." }
+      "display": { "displayName": "Display", "purpose": "Monumental hero name reveal." },
+      "headline": { "displayName": "Headline", "purpose": "Chapter titles without eyebrows." },
+      "title": { "displayName": "Title", "purpose": "Subsections and engineering tracks." },
+      "body": { "displayName": "Body", "purpose": "Narrative prose (max 60ch)." },
+      "label": { "displayName": "Mono Spec", "purpose": "Technical tokens, stack readouts, and captions." }
     },
     "shadows": [
-      {
-        "name": "exhibition-plate",
-        "value": "0 18px 42px rgba(15, 19, 23, 0.14)",
-        "purpose": "Grounds obsidian screenshot frames over mineral paper."
-      },
-      {
-        "name": "mobile-drawer",
-        "value": "0 20px 44px rgba(17, 20, 23, 0.14)",
-        "purpose": "Separates expanded mobile navigation panel from page content."
-      }
+      { "name": "screen-dark", "value": "0 26px 70px rgba(0, 0, 0, 0.44)", "purpose": "Desktop captures on obsidian/clinical/gallery chapters." },
+      { "name": "phone-bezel", "value": "0 28px 64px rgba(0, 0, 0, 0.42)", "purpose": "Floating mobile device frames." }
     ],
     "motion": [
-      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Confident arrivals and control transitions." },
-      { "name": "dur-fast", "value": "140ms", "purpose": "Hover, active, and focus feedback." },
-      { "name": "dur-reveal", "value": "360ms", "purpose": "Progressive below-fold entrance." }
+      { "name": "ease-expo", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Hero mask entrance and deck perspective shifts." },
+      { "name": "scroll-driven", "value": "animation-timeline: scroll() / view()", "purpose": "Zero-JS reading progress bar, panoramic reveal, and subtle mobile parallax." }
     ],
     "breakpoints": [
       { "name": "mobile-sm", "value": "320px" },
-      { "name": "mobile", "value": "480px" },
-      { "name": "tablet", "value": "800px" },
-      { "name": "desktop", "value": "960px" },
-      { "name": "wide", "value": "1216px" }
+      { "name": "tablet", "value": "768px" },
+      { "name": "desktop", "value": "992px" },
+      { "name": "wide", "value": "1280px" }
     ]
   },
   "components": [
     {
-      "name": "Primary Button",
-      "kind": "button",
-      "refersTo": "button-primary",
-      "description": "Primary portfolio CTA with Carbon Ink fill shifting to Blueprint Cobalt on hover.",
-      "html": "<a class=\"ds-btn-primary\" href=\"#proyectos\">Explorar proyectos</a>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;min-height:44px;padding:11px 20px;border-radius:6px;background:var(--ink-primary,#111417);color:var(--bg-elevated,#ffffff);font-weight:600;text-decoration:none;transition:background-color 140ms cubic-bezier(0.16,1,0.3,1),transform 140ms cubic-bezier(0.16,1,0.3,1);}.ds-btn-primary:hover{background:var(--accent,#1d4ed8);}.ds-btn-primary:focus-visible{outline:2.5px solid #1d4ed8;outline-offset:3px;}"
-    },
-    {
-      "name": "Tonal Secondary Button",
-      "kind": "button",
-      "refersTo": "button-tonal",
-      "description": "Borderless tonal surface for CV downloads, repository links, and copy actions.",
-      "html": "<button type=\"button\" class=\"ds-btn-tonal\">Copiar correo</button>",
-      "css": ".ds-btn-tonal{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;min-height:44px;padding:11px 20px;border:1px solid transparent;border-radius:6px;background:var(--bg-tonal,#e9ece8);color:var(--ink-primary,#111417);font-weight:600;cursor:pointer;transition:background-color 140ms cubic-bezier(0.16,1,0.3,1);}.ds-btn-tonal:hover{background:var(--bg-tonal-hover,#dde2dc);}.ds-btn-tonal:focus-visible{outline:2.5px solid #1d4ed8;outline-offset:3px;}"
-    },
-    {
-      "name": "Folio Register Row",
-      "kind": "custom",
-      "description": "Hairline-ruled system jump link used in the opening viewport index.",
-      "html": "<a class=\"ds-folio-row\" href=\"#doctorchart\"><span><strong>DoctorChart &amp; TurnosMédicos</strong><br><small>PostgreSQL RLS (55 tablas) · Go 1.27</small></span><span aria-hidden=\"true\">→</span></a>",
-      "css": ".ds-folio-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;min-height:60px;padding:12px 4px;border-bottom:1px solid rgba(17,20,23,0.11);color:#111417;text-decoration:none;transition:background-color 140ms cubic-bezier(0.16,1,0.3,1);}.ds-folio-row:hover{background:#e9ece8;}.ds-folio-row small{color:#525d66;font-family:monospace;}"
-    },
-    {
-      "name": "Exhibition Plate Tab",
+      "name": "Hero Exhibition Deck Tab",
       "kind": "nav",
-      "description": "Dark-surface tab button switching verified live captures inside an obsidian plate.",
-      "html": "<button type=\"button\" class=\"ds-plate-tab\" aria-selected=\"true\">DoctorChart · Historia clínica</button>",
-      "css": ".ds-plate-tab{min-height:44px;padding:8px 14px;border:1px solid transparent;border-radius:6px;background:rgba(242,245,247,0.14);color:#f2f5f7;font-size:14px;font-weight:600;cursor:pointer;}.ds-plate-tab:hover{background:rgba(242,245,247,0.2);}.ds-plate-tab:focus-visible{outline:2.5px solid #93c5fd;outline-offset:3px;}"
+      "description": "Switches the active production screenshot to the front of the 3-layer perspective stack.",
+      "html": "<button type=\"button\" class=\"ds-deck-tab\" aria-selected=\"true\"><strong>DoctorChart</strong><span>SaaS EHR · Producción</span></button>",
+      "css": ".ds-deck-tab{display:grid;gap:2px;min-height:52px;padding:10px 12px;border:none;border-radius:8px;background:rgba(244,246,248,0.17);color:#fff;text-align:left;box-shadow:inset 0 -2px 0 #5eead4;cursor:pointer;}.ds-deck-tab span{font-size:11.5px;color:#b9c3ce;font-family:monospace;}"
     },
     {
-      "name": "Architectural Flow Step",
-      "kind": "card",
-      "description": "Responsive transactional pipeline cell readable from 320px to desktop.",
-      "html": "<div class=\"ds-flow-step\"><strong>Idempotency-Key</strong><span>Control atómico</span></div>",
-      "css": ".ds-flow-step{display:grid;gap:3px;padding:11px 12px;border-radius:6px;background:#e6eeff;border:1px solid rgba(29,78,216,0.35);color:#1e40af;font-size:13px;}.ds-flow-step span{color:#525d66;font-size:12.5px;}"
+      "name": "Clinical Action Button",
+      "kind": "button",
+      "description": "High-contrast mint primary CTA for the DoctorChart chapter.",
+      "html": "<a class=\"ds-btn-clinical\" href=\"#\">Visitar DoctorChart ↗</a>",
+      "css": ".ds-btn-clinical{display:inline-flex;align-items:center;min-height:46px;padding:12px 22px;border-radius:8px;background:#5eead4;color:#04221f;font-weight:600;text-decoration:none;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1);}.ds-btn-clinical:hover{background:#99f6e4;}"
+    },
+    {
+      "name": "Gallery Action Button",
+      "kind": "button",
+      "description": "Warm sand primary CTA for the Julieta Photography chapter.",
+      "html": "<a class=\"ds-btn-gallery\" href=\"#\">Visitar sitio en vivo ↗</a>",
+      "css": ".ds-btn-gallery{display:inline-flex;align-items:center;min-height:46px;padding:12px 22px;border-radius:8px;background:#e5d2b5;color:#171410;font-weight:600;text-decoration:none;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1);}.ds-btn-gallery:hover{background:#f3e6d1;}"
     }
   ],
   "narrative": {
-    "northStar": "The Architectural Engineering Folio",
-    "overview": "This design system frames full-stack production software as an architectural monograph rather than a generic SaaS landing page or dark-mode developer template. Cool mineral paper, carbon ink, and hairline structural registers keep technical reading effortless in daylight while giving dark-mode production captures high-contrast exhibition framing.",
+    "northStar": "The Cinematic Architectural Exhibition",
+    "overview": "This system treats real shipped software products as curated exhibition chapters rather than uniform cards. Each major project inhabits a dedicated atmospheric chapter tuned to its own real visual identity.",
     "keyCharacteristics": [
-      "High-contrast daylight mineral paper ground (#f4f5f3) with obsidian exhibition frames (#0f1317) reserved exclusively for verified product captures and editorial plates.",
-      "Self-hosted variable typography pairing Bricolage Grotesque, Public Sans, and JetBrains Mono strictly for real specs, URLs, and code identifiers.",
-      "Hairline structural rules (1px and 2px carbon dividers) and borderless tonal secondary controls.",
-      "Progressive enhancement: complete visual fidelity, navigation, and media visibility without JavaScript."
+      "Real desktop, workflow-crop, and mobile captures from live production applications framed in clean desktop screens and realistic mobile bezels.",
+      "Alternating dark/light chapter cadence with dedicated WCAG AA accents per product.",
+      "Self-hosted variable WOFF2 typography and ~1 KB gzip total native TypeScript."
     ],
     "rules": [
-      { "name": "The One-Accent Discipline", "body": "Blueprint Cobalt marks interaction, structure, and focus—never decorative background gradients or glowing shadows.", "section": "colors" },
-      { "name": "The No-Kicker Rule", "body": "Headings carry their own hierarchy without uppercase eyebrow pills or decorative section numbering (01, 02).", "section": "typography" }
+      { "name": "The Chapter Polarity Rule", "body": "Alternate dark exhibition stages with crisp daylight architectural chapters so visual hierarchy resets naturally across scroll without decorative dividers.", "section": "colors" }
     ],
     "dos": [
-      "Do keep body prose at >= 16px, headings balanced with text-wrap: balance, and all interactive targets at >= 44x44px.",
-      "Do use font-variant-numeric: tabular-nums on GPA, table counts, dates, and timezones.",
-      "Do keep all essential content visible and navigable when JavaScript is disabled or prefers-reduced-motion: reduce is active."
+      "Do animate only compositor-friendly transform, opacity, and subtle clip-path, respecting prefers-reduced-motion.",
+      "Do keep all real content visible by default without JavaScript."
     ],
     "donts": [
-      "Don't add eyebrow kickers, pulsing status dots, gradient text, decorative section numerals, or harsh 1px wireframe borders around secondary buttons.",
-      "Don't hide horizontal overflow with overflow-x: hidden on html or body.",
-      "Don't fabricate screenshots of unavailable interfaces or duplicate uniform project cards across the four case studies."
+      "Don't overlap floating devices over key headings or UI text of sibling captures.",
+      "Don't introduce heavy JS animation libraries, eyebrow kickers, or fake interfaces."
     ]
   }
 }

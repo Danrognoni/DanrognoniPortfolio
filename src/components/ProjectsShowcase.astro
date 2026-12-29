@@ -1,11 +1,18 @@
 ---
 import { Image } from 'astro:assets';
-import doctorChartImg from '../assets/projects/doctorchart-live.png';
-import turnosMedicosImg from '../assets/projects/turnosmedicos-live.png';
-import pointlyImg from '../assets/projects/pointly-live.png';
+import doctorChartDesktop from '../assets/projects/doctorchart-desktop.png';
+import doctorChartFlow from '../assets/projects/doctorchart-flow.png';
+import turnosDesktop from '../assets/projects/turnos-desktop.png';
+import turnosMobile from '../assets/projects/turnos-mobile.png';
+import pointlyDesktop from '../assets/projects/pointly-desktop.png';
+import pointlyPosDetail from '../assets/projects/pointly-pos-detail.png';
+import pointlyMobile from '../assets/projects/pointly-mobile.png';
+import julietaDesktop from '../assets/projects/julieta-desktop.png';
+import julietaGallery from '../assets/projects/julieta-gallery.png';
+import julietaMobile from '../assets/projects/julieta-mobile.png';
 import { PROJECTS } from '../data/portfolio';
 
-const [doctorchart, pointly, gouras, julieta] = PROJECTS;
+const [doctorchart, pointly, julieta] = PROJECTS;
 
 const pointlyFlow = [
   { title: 'Compra / QR', detail: 'Mostrador móvil', accent: false },
@@ -15,28 +22,23 @@ const pointlyFlow = [
 ] as const;
 ---
 
-<section id="proyectos" class="section-band section-anchor" aria-labelledby="proyectos-heading">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="proyectos-heading" class="section-title">Proyectos en producción y arquitectura</h2>
-      <p class="section-lead">
-        Cuatro sistemas reales construidos de extremo a extremo. Los dos primeros son productos SaaS multi-tenant operados desde ByCode Software; los dos siguientes, plataformas editoriales y e-commerce a medida.
-      </p>
-    </div>
-
-    <!-- CASE 1: DoctorChart & TurnosMédicos — Full-width flagship spread -->
-    <article id={doctorchart.id} class="case-spread section-anchor">
-      <div class="case-header">
-        <div class="case-title-block">
-          <h3 class="case-name">{doctorchart.name}</h3>
-          <p class="case-category">{doctorchart.category}</p>
-          <p class="case-scope mono">{doctorchart.scope}</p>
+<div id="obra" class="section-anchor">
+  <!-- =========================================================
+       CHAPTER 1: DOCTORCHART & TURNOSMÉDICOS (Deep Clinical Stage)
+       ========================================================= -->
+  <section id={doctorchart.id} class="chapter-clinical section-anchor" aria-labelledby="dc-heading">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div class="chapter-head-main">
+          <h2 id="dc-heading" class="chapter-title chapter-title-light">{doctorchart.name}</h2>
+          <p class="chapter-lead chapter-lead-light">{doctorchart.category}</p>
+          <p class="chapter-scope mono">{doctorchart.scope}</p>
         </div>
-        <div class="case-links">
+        <div class="chapter-ctas">
           {
             doctorchart.links.map((link, idx) => (
               <a
-                class={idx === 0 ? 'btn btn-primary' : 'btn btn-tonal'}
+                class={idx === 0 ? 'btn btn-clinical' : 'btn btn-dark-tonal'}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -52,107 +54,147 @@ const pointlyFlow = [
         </div>
       </div>
 
-      <div class="exhibition-plate" data-screen-switcher>
-        <div class="plate-bar">
-          <span class="plate-static-title">DoctorChart y TurnosMédicos · Vistas públicas</span>
-          <div class="plate-tabs" role="tablist" aria-label="Vistas públicas de DoctorChart y TurnosMédicos">
-            <button
-              type="button"
-              role="tab"
-              id="tab-doctorchart"
-              class="plate-tab"
-              aria-selected="true"
-              aria-controls="panel-doctorchart"
-              data-switch-target="panel-doctorchart"
-            >
-              DoctorChart · Historia clínica y curvas OMS
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id="tab-turnosmedicos"
-              class="plate-tab"
-              aria-selected="false"
-              aria-controls="panel-turnosmedicos"
-              data-switch-target="panel-turnosmedicos"
-              tabindex="-1"
-            >
-              TurnosMédicos · Portal público de turnos
-            </button>
+      <!-- Multi-layer Clinical Stage: 3-screen switcher + real floating TurnosMédicos mobile device -->
+      <div class="clinical-stage" data-screen-switcher>
+        <div class="clinical-main">
+          <div class="stage-bar">
+            <span class="stage-static-label">DoctorChart y TurnosMédicos · Capturas reales</span>
+            <div class="stage-tabs" role="tablist" aria-label="Pantallas reales de DoctorChart y TurnosMédicos">
+              <button
+                type="button"
+                role="tab"
+                id="tab-dc-oms"
+                class="stage-tab"
+                aria-selected="true"
+                aria-controls="panel-dc-oms"
+                data-switch-target="panel-dc-oms"
+              >
+                Curvas OMS y EHR
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-dc-flow"
+                class="stage-tab"
+                aria-selected="false"
+                aria-controls="panel-dc-flow"
+                data-switch-target="panel-dc-flow"
+                tabindex="-1"
+              >
+                Recorrido clínico
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-dc-turnos"
+                class="stage-tab"
+                aria-selected="false"
+                aria-controls="panel-dc-turnos"
+                data-switch-target="panel-dc-turnos"
+                tabindex="-1"
+              >
+                TurnosMédicos web
+              </button>
+            </div>
+            <span class="stage-note mono">Producción real · datos ficticios</span>
           </div>
-          <span class="plate-note mono">Capturas reales públicas · datos ficticios</span>
+
+          <div class="clinical-screens scroll-unveil">
+            <figure id="panel-dc-oms" role="tabpanel" aria-labelledby="tab-dc-oms" class="stage-panel screen-frame" data-switch-panel="panel-dc-oms">
+              <Image
+                src={doctorChartDesktop}
+                alt="Captura real de DoctorChart mostrando historia clínica y curva pediátrica OMS de ejemplo con datos ficticios."
+                widths={[640, 1024, 1440]}
+                sizes="(max-width: 960px) 94vw, 960px"
+                quality={82}
+                loading="lazy"
+              />
+            </figure>
+            <figure id="panel-dc-flow" role="tabpanel" aria-labelledby="tab-dc-flow" class="stage-panel screen-frame" data-switch-panel="panel-dc-flow">
+              <Image
+                src={doctorChartFlow}
+                alt="Captura real del recorrido clínico de DoctorChart: antes de la consulta, durante la atención y seguimiento cronológico con datos ficticios."
+                widths={[640, 1024, 1440]}
+                sizes="(max-width: 960px) 94vw, 960px"
+                quality={82}
+                loading="lazy"
+              />
+            </figure>
+            <figure id="panel-dc-turnos" role="tabpanel" aria-labelledby="tab-dc-turnos" class="stage-panel screen-frame" data-switch-panel="panel-dc-turnos">
+              <Image
+                src={turnosDesktop}
+                alt="Captura real del portal público TurnosMédicos en escritorio con búsqueda por modalidad, especialidad y ubicación."
+                widths={[640, 1024, 1440]}
+                sizes="(max-width: 960px) 94vw, 960px"
+                quality={82}
+                loading="lazy"
+              />
+            </figure>
+          </div>
         </div>
 
-        <div class="plate-stage">
-          <figure id="panel-doctorchart" role="tabpanel" aria-labelledby="tab-doctorchart" class="plate-panel" data-switch-panel="panel-doctorchart">
-            <Image
-              src={doctorChartImg}
-              alt="Captura pública del sitio de DoctorChart mostrando la historia clínica y una curva pediátrica OMS de demostración con datos ficticios."
-              widths={[640, 960, 1280]}
-              sizes="(max-width: 768px) 92vw, 1140px"
-              loading="eager"
-              fetchpriority="high"
-              class="plate-image"
-            />
-          </figure>
-          <figure id="panel-turnosmedicos" role="tabpanel" aria-labelledby="tab-turnosmedicos" class="plate-panel" data-switch-panel="panel-turnosmedicos">
-            <Image
-              src={turnosMedicosImg}
-              alt="Captura pública del portal TurnosMédicos con búsqueda por modalidad, especialidad, provincia y localidad."
-              widths={[640, 960, 1280]}
-              sizes="(max-width: 768px) 92vw, 1140px"
-              loading="lazy"
-              class="plate-image"
-            />
-          </figure>
-        </div>
+        <figure class="clinical-phone scroll-parallax" aria-label="Vista móvil real del portal público TurnosMédicos">
+          <div class="phone-bezel">
+            <div class="phone-screen">
+              <Image
+                src={turnosMobile}
+                alt="Captura móvil real del portal TurnosMédicos mostrando búsqueda de turnos presenciales y por teleconsulta."
+                widths={[320, 520]}
+                sizes="(max-width: 960px) 220px, 260px"
+                quality={82}
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <figcaption class="device-caption mono">TurnosMédicos · Móvil real</figcaption>
+        </figure>
       </div>
 
-      <div class="case-spec-grid">
-        <div class="spec-col">
-          <h4 class="spec-heading">Problema y contexto</h4>
-          <p class="spec-body">{doctorchart.context}</p>
-          <p class="spec-body spec-body-secondary">{doctorchart.problem}</p>
-        </div>
+      <!-- Verifiable technical facts strip -->
+      <dl class="metrics-band metrics-band-dark">
+        {
+          doctorchart.metrics.map((m) => (
+            <div class="metric-cell">
+              <dt class="metric-value tabular">{m.value}</dt>
+              <dd class="metric-label">{m.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
 
-        <div class="spec-col">
-          <h4 class="spec-heading">Decisiones de ingeniería</h4>
-          <ul class="spec-list">
+      <!-- Engineering narrative -->
+      <div class="case-narrative case-narrative-dark">
+        <div class="narrative-col">
+          <h3 class="narrative-heading">Contexto y reto de seguridad</h3>
+          <p class="narrative-body">{doctorchart.context}</p>
+          <p class="narrative-body narrative-body-muted">{doctorchart.problem}</p>
+          <p class="narrative-stack mono" translate="no">{doctorchart.stack.join(' · ')}</p>
+        </div>
+        <div class="narrative-col">
+          <h3 class="narrative-heading">Decisiones de arquitectura</h3>
+          <ul class="narrative-list narrative-list-clinical">
             {doctorchart.decisions.map((item) => <li>{item}</li>)}
           </ul>
         </div>
-
-        <div class="spec-col">
-          <h4 class="spec-heading">Diferenciación y stack</h4>
-          <ul class="proof-list">
-            {doctorchart.differentiation.map((item) => <li class="tabular">{item}</li>)}
-          </ul>
-          <p class="stack-line mono" translate="no">{doctorchart.stack.join(' · ')}</p>
-        </div>
       </div>
-    </article>
+    </div>
+  </section>
 
-    <!-- CASE 2: Pointly — Asymmetric split flagship (Content leads in DOM for mobile & desktop clarity) -->
-    <article id={pointly.id} class="case-split section-anchor">
-      <div class="split-content">
-        <h3 class="case-name">{pointly.name}</h3>
-        <p class="case-category">{pointly.category}</p>
-        <p class="case-scope mono">{pointly.scope}</p>
-
-        <p class="spec-body spec-body-lead">{pointly.context}</p>
-        <p class="spec-body spec-body-secondary">{pointly.problem}</p>
-
-        <h4 class="spec-heading spec-heading-spaced">Decisiones clave</h4>
-        <ul class="spec-list">
-          {pointly.decisions.map((item) => <li>{item}</li>)}
-        </ul>
-
-        <p class="stack-line mono" translate="no">{pointly.stack.join(' · ')}</p>
-
-        <div class="split-actions">
+  <!-- =========================================================
+       CHAPTER 2: POINTLY (Daylight Architectural Paper Interlude)
+       ========================================================= -->
+  <section id={pointly.id} class="chapter-pointly chapter-light section-anchor" aria-labelledby="pointly-heading">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div class="chapter-head-main">
+          <h2 id="pointly-heading" class="chapter-title chapter-title-dark">{pointly.name}</h2>
+          <p class="chapter-lead chapter-lead-dark">{pointly.category}</p>
+          <p class="chapter-scope-light mono">{pointly.scope}</p>
+        </div>
+        <div class="chapter-ctas">
           {
             pointly.links.map((link) => (
-              <a class="btn btn-primary" href={link.href} target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-primary-light" href={link.href} target="_blank" rel="noopener noreferrer">
                 <span>{link.label}</span>
                 <svg class="btn-icon btn-icon-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 17 17 7" />
@@ -164,29 +206,53 @@ const pointlyFlow = [
         </div>
       </div>
 
-      <div class="split-media">
-        <div class="exhibition-plate exhibition-plate-compact">
-          <div class="plate-bar plate-bar-single">
-            <span class="plate-caption-title">Pointly · Billetera QR y fidelización</span>
-            <span class="plate-note mono">Captura real pública · ejemplo comercial</span>
-          </div>
-          <div class="plate-stage">
-            <figure class="plate-panel">
-              <Image
-                src={pointlyImg}
-                alt="Captura pública de Pointly mostrando el flujo de acreditación de puntos en Brote Café y la billetera digital de demostración."
-                widths={[560, 840, 1120]}
-                sizes="(max-width: 960px) 92vw, 640px"
-                loading="lazy"
-                class="plate-image"
-              />
-            </figure>
-          </div>
-        </div>
+      <!-- 3-plane real editorial composition: Desktop + Mobile Wallet (row 1) + Cropped POS Detail & Financial Pipeline (row 2) -->
+      <div class="pointly-hero-stage">
+        <figure class="pointly-desktop screen-frame screen-frame-light scroll-unveil">
+          <Image
+            src={pointlyDesktop}
+            alt="Captura real de Pointly en escritorio mostrando Brote Café y la billetera de puntos de demostración."
+            widths={[640, 1024, 1440]}
+            sizes="(max-width: 960px) 94vw, 960px"
+            quality={82}
+            loading="lazy"
+          />
+          <figcaption class="light-figcap mono">Escritorio real · Billetera y acumulación</figcaption>
+        </figure>
 
-        <!-- Responsive, crisp architectural flow diagram readable from 320px to 1440px -->
+        <figure class="pointly-phone scroll-parallax">
+          <div class="phone-bezel phone-bezel-light">
+            <div class="phone-screen">
+              <Image
+                src={pointlyMobile}
+                alt="Captura móvil real de Pointly mostrando consulta instantánea de puntos sin instalación obligatoria."
+                widths={[320, 520]}
+                sizes="(max-width: 960px) 220px, 260px"
+                quality={82}
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <figcaption class="device-caption-light mono">Pointly · Móvil sin modales</figcaption>
+        </figure>
+      </div>
+
+      <div class="pointly-ops-row">
+        <figure class="pointly-detail screen-frame screen-frame-light scroll-unveil">
+          <Image
+            src={pointlyPosDetail}
+            alt="Recorte real del panel comercial de Pointly registrando una venta ficticia de 7.000 pesos que acredita 70 puntos sobre el ledger."
+            widths={[440, 760]}
+            sizes="(max-width: 960px) 92vw, 460px"
+            quality={84}
+            loading="lazy"
+          />
+          <figcaption class="light-figcap mono">Recorte real · Registro en mostrador</figcaption>
+        </figure>
+
+        <!-- Responsive transactional pipeline -->
         <figure class="arch-flow" aria-label="Flujo transaccional de Pointly: compra, clave de idempotencia, ledger append-only y outbox con webhooks">
-          <figcaption class="arch-diagram-label mono">Flujo transaccional · Go 1.27 + PostgreSQL</figcaption>
+          <figcaption class="arch-flow-label mono">Pipeline financiero transaccional · Go 1.27 + PostgreSQL (pgx/v5)</figcaption>
           <ol class="flow-steps">
             {
               pointlyFlow.map((step, index) => (
@@ -202,424 +268,586 @@ const pointlyFlow = [
           </ol>
         </figure>
       </div>
-    </article>
 
-    <!-- CASES 3 & 4: Asymmetric Editorial Diptych (Explicitly Editorial Architectural Plates) -->
-    <div class="case-diptych">
-      <!-- CASE 3: Goura's Music & Fonograma Records -->
-      <article id={gouras.id} class="diptych-item section-anchor">
-        <div class="diptych-head">
-          <h3 class="case-name case-name-md">{gouras.name}</h3>
-          <p class="case-category">{gouras.category}</p>
+      <div class="case-narrative case-narrative-light">
+        <div class="narrative-col">
+          <h3 class="narrative-heading-dark">Problema y garantías financieras</h3>
+          <p class="narrative-body-dark">{pointly.context}</p>
+          <p class="narrative-body-dark narrative-body-dark-muted">{pointly.problem}</p>
+          <p class="narrative-stack-light mono" translate="no">{pointly.stack.join(' · ')}</p>
         </div>
-
-        <figure class="editorial-plate editorial-plate-warm" aria-label="Lámina editorial de arquitectura de Goura's Music y Fonograma Records">
-          <div class="editorial-plate-top">
-            <span class="mono editorial-plate-kind">Lámina editorial · Arquitectura web</span>
-            <span class="mono editorial-plate-loc">Buenos Aires</span>
-          </div>
-          <svg class="editorial-plate-art" viewBox="0 0 480 142" aria-hidden="true">
-            <g fill="none" stroke="currentColor">
-              <circle cx="96" cy="71" r="48" stroke-opacity="0.38" stroke-width="1.2" />
-              <circle cx="96" cy="71" r="32" stroke-opacity="0.26" stroke-width="1" />
-              <circle cx="96" cy="71" r="18" stroke-opacity="0.55" stroke-width="1.2" />
-              <circle cx="96" cy="71" r="4" fill="currentColor" />
-              <line x1="176" y1="33" x2="452" y2="33" stroke-opacity="0.28" stroke-width="1" />
-              <line x1="176" y1="52" x2="452" y2="52" stroke-opacity="0.38" stroke-width="1" />
-              <line x1="176" y1="71" x2="452" y2="71" stroke-opacity="0.6" stroke-width="1.2" />
-              <line x1="176" y1="90" x2="452" y2="90" stroke-opacity="0.38" stroke-width="1" />
-              <line x1="176" y1="109" x2="452" y2="109" stroke-opacity="0.28" stroke-width="1" />
-              <rect x="218" y="43" width="44" height="56" rx="3" stroke-opacity="0.78" stroke-width="1.2" />
-              <rect x="304" y="59" width="62" height="24" rx="3" stroke-opacity="0.9" stroke-width="1.2" />
-            </g>
-          </svg>
-          <figcaption class="editorial-plate-foot">
-            <span class="editorial-plate-title">La Guitarrería Variopinta</span>
-            <span class="mono editorial-plate-spec" translate="no">Next.js 16 · Express 5 · Prisma · PostgreSQL</span>
-          </figcaption>
-        </figure>
-
-        <div class="diptych-body">
-          <p class="spec-body">{gouras.context}</p>
-          <p class="spec-body spec-body-secondary">{gouras.problem}</p>
-          <ul class="spec-list">
-            {gouras.decisions.map((item) => <li>{item}</li>)}
+        <div class="narrative-col">
+          <h3 class="narrative-heading-dark">Decisiones de ingeniería</h3>
+          <ul class="narrative-list narrative-list-cobalt">
+            {pointly.decisions.map((item) => <li>{item}</li>)}
           </ul>
-          <p class="stack-line mono" translate="no">{gouras.stack.join(' · ')}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHAPTER 3: JULIETA PHOTOGRAPHY (Fine-Art Cinema Gallery)
+       ========================================================= -->
+  <section id={julieta.id} class="chapter-gallery section-anchor" aria-labelledby="julieta-heading">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div class="chapter-head-main">
+          <h2 id="julieta-heading" class="chapter-title chapter-title-light">{julieta.name}</h2>
+          <p class="chapter-lead chapter-lead-light">{julieta.category}</p>
+          <p class="chapter-scope mono">{julieta.scope}</p>
+        </div>
+        <div class="chapter-ctas">
           {
-            gouras.availabilityNote && (
-              <p class="availability-note">{gouras.availabilityNote}</p>
-            )
+            julieta.links.map((link, idx) => (
+              <a
+                class={idx === 0 ? 'btn btn-gallery' : 'btn btn-dark-tonal'}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{link.label}</span>
+                <svg class="btn-icon btn-icon-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+            ))
           }
         </div>
-      </article>
+      </div>
 
-      <!-- CASE 4: Julieta Photography -->
-      <article id={julieta.id} class="diptych-item section-anchor">
-        <div class="diptych-head">
-          <h3 class="case-name case-name-md">{julieta.name}</h3>
-          <p class="case-category">{julieta.category}</p>
+      <!-- Panoramic full-width real hero capture with scroll-driven cinema reveal -->
+      <figure class="gallery-panorama screen-frame scroll-cinema">
+        <Image
+          src={julietaDesktop}
+          alt="Captura real de la portada de Julieta Marateo — Fotografía Editorial, mostrando el paisaje patagónico y titular Naturaleza sin filtro."
+          widths={[640, 1120, 1600]}
+          sizes="(max-width: 768px) 94vw, 1220px"
+          quality={84}
+          loading="lazy"
+        />
+      </figure>
+
+      <!-- Counter-shot: Curated warm cream gallery + overlapping mobile phone + Spring Boot / Angular SSR specs -->
+      <div class="gallery-counter">
+        <div class="gallery-visuals">
+          <figure class="gallery-sheet screen-frame scroll-unveil">
+            <Image
+              src={julietaGallery}
+              alt="Captura real de la sección Portfolio fotográfico de Julieta Photography con colecciones curadas y fotografía editorial de Mar del Plata."
+              widths={[560, 960, 1360]}
+              sizes="(max-width: 960px) 94vw, 720px"
+              quality={82}
+              loading="lazy"
+            />
+          </figure>
+          <figure class="gallery-phone scroll-parallax">
+            <div class="phone-bezel">
+              <div class="phone-screen">
+                <Image
+                  src={julietaMobile}
+                  alt="Captura móvil real de Julieta Photography conservando tipografía editorial y encuadre fotográfico vertical."
+                  widths={[320, 500]}
+                  sizes="(max-width: 960px) 220px, 236px"
+                  quality={82}
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <figcaption class="device-caption mono">Versión móvil real</figcaption>
+          </figure>
         </div>
 
-        <figure class="editorial-plate editorial-plate-mono" aria-label="Lámina editorial de arquitectura de Julieta Photography">
-          <div class="editorial-plate-top">
-            <span class="mono editorial-plate-kind">Lámina editorial · CMS in-situ</span>
-            <span class="mono editorial-plate-loc">SSR + Spring Boot</span>
-          </div>
-          <svg class="editorial-plate-art" viewBox="0 0 480 142" aria-hidden="true">
-            <g fill="none" stroke="currentColor">
-              <rect x="28" y="18" width="186" height="106" rx="2" stroke-opacity="0.5" stroke-width="1.2" />
-              <path d="M48 38v-8h8M194 30h8v8M48 104v8h8M194 112h8v-8" stroke-opacity="0.9" stroke-width="1.4" />
-              <circle cx="121" cy="71" r="24" stroke-opacity="0.6" stroke-width="1.2" />
-              <line x1="121" y1="38" x2="121" y2="104" stroke-opacity="0.26" stroke-width="1" />
-              <line x1="88" y1="71" x2="154" y2="71" stroke-opacity="0.26" stroke-width="1" />
-              <rect x="242" y="18" width="210" height="46" rx="2" stroke-opacity="0.38" stroke-width="1" />
-              <rect x="242" y="78" width="100" height="46" rx="2" stroke-opacity="0.62" stroke-width="1.2" />
-              <rect x="352" y="78" width="100" height="46" rx="2" stroke-opacity="0.38" stroke-width="1" />
-            </g>
-          </svg>
-          <figcaption class="editorial-plate-foot">
-            <span class="editorial-plate-title">Portfolio y edición en vivo</span>
-            <span class="mono editorial-plate-spec" translate="no">Angular 22 SSR · Java 17 · Spring Security 6</span>
-          </figcaption>
-        </figure>
+        <div class="gallery-spec">
+          <h3 class="narrative-heading">Dirección visual y CMS in-situ</h3>
+          <p class="narrative-body">{julieta.context}</p>
+          <p class="narrative-body narrative-body-muted">{julieta.problem}</p>
 
-        <div class="diptych-body">
-          <p class="spec-body">{julieta.context}</p>
-          <p class="spec-body spec-body-secondary">{julieta.problem}</p>
-          <ul class="spec-list">
+          <ul class="narrative-list narrative-list-gallery">
             {julieta.decisions.map((item) => <li>{item}</li>)}
           </ul>
-          <p class="stack-line mono" translate="no">{julieta.stack.join(' · ')}</p>
-          <div class="diptych-links">
+
+          <dl class="gallery-metrics">
             {
-              julieta.links.map((link) => (
-                <a class="btn btn-tonal" href={link.href} target="_blank" rel="noopener noreferrer">
-                  <span>{link.label}</span>
-                  <svg class="btn-icon btn-icon-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 17 17 7" />
-                    <path d="M8 7h9v9" />
-                  </svg>
-                </a>
+              julieta.metrics.map((m) => (
+                <div class="gallery-metric-row">
+                  <dt class="tabular">{m.value}</dt>
+                  <dd>{m.label}</dd>
+                </div>
               ))
             }
-          </div>
+          </dl>
+
+          <p class="narrative-stack mono" translate="no">{julieta.stack.join(' · ')}</p>
         </div>
-      </article>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+</div>
 
 <style>
-  /* Case 1: Full-width architectural spread */
-  .case-spread {
-    padding-block-end: clamp(3rem, 6vw, 4.75rem);
-    border-block-end: 1px solid var(--line-strong);
+  /* Shared chapter headings */
+  .chapter-clinical,
+  .chapter-pointly,
+  .chapter-gallery {
+    padding-block: clamp(4rem, 9vw, 7.5rem);
   }
 
-  .case-header {
+  .chapter-clinical {
+    background-color: var(--stage-clinical);
+    color: var(--ink-light);
+    border-block-end: 1px solid rgba(94, 234, 212, 0.12);
+  }
+
+  .chapter-pointly {
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+  }
+
+  .chapter-gallery {
+    background-color: var(--stage-gallery);
+    color: var(--ink-light);
+    border-block-start: 1px solid rgba(229, 210, 181, 0.14);
+  }
+
+  .chapter-head {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: var(--space-5);
-    margin-block-end: var(--space-6);
+    gap: var(--space-6);
+    margin-block-end: clamp(2rem, 4.5vw, 3.5rem);
   }
 
-  .case-title-block {
+  .chapter-head-main {
     min-width: 0;
+    max-width: 48rem;
   }
 
-  .case-name {
-    font-size: clamp(1.625rem, 3vw, 2.35rem);
+  .chapter-title {
+    font-size: clamp(2.25rem, 5.2vw, 4.15rem);
     font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.08;
+    letter-spacing: -0.032em;
+    line-height: 1.02;
   }
 
-  .case-name-md {
-    font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+  .chapter-title-light {
+    color: #ffffff;
   }
 
-  .case-category {
-    margin-block-start: var(--space-2);
-    font-size: 1.0625rem;
+  .chapter-title-dark {
+    color: var(--ink-primary);
+  }
+
+  .chapter-lead {
+    margin-block-start: var(--space-3);
+    font-size: clamp(1.0625rem, 1.8vw, 1.3125rem);
     font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .chapter-lead-light {
+    color: var(--ink-light-secondary);
+  }
+
+  .chapter-lead-dark {
     color: var(--ink-secondary);
   }
 
-  .case-scope {
+  .chapter-scope {
+    margin-block-start: var(--space-2);
+    font-size: 0.8125rem;
+    color: var(--ink-light-muted);
+  }
+
+  .chapter-scope-light {
     margin-block-start: var(--space-2);
     font-size: 0.8125rem;
     color: var(--ink-muted);
   }
 
-  .case-links {
+  .chapter-ctas {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
   }
 
-  /* Obsidian exhibition frames for verified dark-mode product captures */
-  .exhibition-plate {
-    background-color: var(--bg-plate);
-    color: var(--ink-on-plate);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    box-shadow: 0 18px 42px rgba(15, 19, 23, 0.14);
+  /* =============================================
+     CHAPTER 1: DOCTORCHART CLINICAL STAGE
+     ============================================= */
+  .clinical-stage {
+    position: relative;
+    display: grid;
+    gap: var(--space-6);
+    align-items: end;
   }
 
-  .plate-bar {
+  @media (min-width: 64rem) {
+    .clinical-stage {
+      grid-template-columns: minmax(0, 1fr) 16.5rem;
+      gap: 0;
+      padding-block-end: 1.5rem;
+    }
+  }
+
+  .clinical-main {
+    min-width: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .stage-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
-    padding: var(--space-3) var(--space-4);
-    background-color: var(--bg-plate-elevated);
-    border-block-end: 1px solid var(--line-on-plate);
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--stage-clinical-surface);
   }
 
-  .plate-bar-single {
-    padding-block: 0.875rem;
-  }
-
-  .plate-caption-title,
-  .plate-static-title {
+  .stage-static-label {
     font-family: var(--font-display);
     font-size: 0.9375rem;
     font-weight: 600;
-    color: var(--ink-on-plate);
+    color: var(--ink-light);
   }
 
-  /* Progressive switcher tabs: hidden without JS so zero dead controls render */
-  .plate-tabs {
+  .stage-tabs {
     display: none;
     flex-wrap: wrap;
     gap: var(--space-2);
   }
 
-  [data-screen-switcher='enhanced'] .plate-tabs {
+  [data-screen-switcher='enhanced'] .stage-tabs {
     display: flex;
   }
 
-  [data-screen-switcher='enhanced'] .plate-static-title {
+  [data-screen-switcher='enhanced'] .stage-static-label {
     display: none;
   }
 
-  .plate-tab {
+  .stage-tab {
     min-height: 2.75rem;
-    padding: 0.5rem 0.9rem;
+    padding: 0.5rem 0.95rem;
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
     background-color: transparent;
-    color: var(--ink-on-plate-muted);
+    color: var(--ink-light-secondary);
     font-size: 0.875rem;
     font-weight: 500;
-    text-align: left;
     transition:
       background-color var(--dur-fast) var(--ease-out),
       color var(--dur-fast) var(--ease-out);
   }
 
-  .plate-tab:hover {
-    color: var(--ink-on-plate);
-    background-color: rgba(242, 245, 247, 0.08);
+  .stage-tab:hover {
+    background-color: rgba(94, 234, 212, 0.1);
+    color: #ffffff;
   }
 
-  .plate-tab[aria-selected='true'] {
-    background-color: rgba(242, 245, 247, 0.14);
-    color: var(--ink-on-plate);
+  .stage-tab[aria-selected='true'] {
+    background-color: rgba(94, 234, 212, 0.18);
+    color: var(--accent-clinical);
     font-weight: 600;
   }
 
-  .plate-tab:focus-visible {
-    outline-color: #93c5fd;
-  }
-
-  .plate-note {
+  .stage-note {
     font-size: 0.78125rem;
-    color: #b8c4ce;
+    color: var(--ink-light-muted);
   }
 
-  .plate-stage {
-    padding: clamp(0.625rem, 1.8vw, 1.25rem);
+  .clinical-screens {
     display: grid;
     gap: var(--space-4);
   }
 
-  .plate-panel {
+  .stage-panel {
     margin: 0;
-    border-radius: 8px;
-    overflow: hidden;
-    background-color: #090d10;
   }
 
-  [data-screen-switcher='enhanced'] .plate-panel[hidden] {
+  [data-screen-switcher='enhanced'] .stage-panel[hidden] {
     display: none;
   }
 
-  [data-screen-switcher='enhanced'] .plate-panel:not([hidden]) {
-    animation: plateReveal 240ms var(--ease-out);
+  [data-screen-switcher='enhanced'] .stage-panel:not([hidden]) {
+    animation: panelArrive 280ms var(--ease-out);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    [data-screen-switcher='enhanced'] .plate-panel:not([hidden]) {
-      animation: none;
-    }
-  }
-
-  /* Without JS, show both panels side-by-side on desktop, stacked on mobile */
-  [data-screen-switcher]:not([data-screen-switcher='enhanced']) .plate-stage {
-    grid-template-columns: 1fr;
-  }
-
-  @media (min-width: 58rem) {
-    [data-screen-switcher]:not([data-screen-switcher='enhanced']) .plate-stage {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  .plate-image {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  /* 3-column architectural spec below DoctorChart */
-  .case-spec-grid {
+  .clinical-phone {
+    margin: 0;
+    justify-self: center;
+    width: min(100%, 15.5rem);
     display: grid;
-    gap: var(--space-6);
-    margin-block-start: var(--space-8);
-    padding-block-start: var(--space-6);
-    border-block-start: 1px solid var(--line-subtle);
+    gap: var(--space-3);
+    z-index: 4;
   }
 
-  @media (min-width: 58rem) {
-    .case-spec-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 0.9fr);
-      gap: var(--space-8);
+  @media (min-width: 64rem) {
+    .clinical-phone {
+      width: 17.5rem;
+      margin-inline-start: -3.25rem;
+      margin-block-end: -1rem;
     }
   }
 
-  .spec-col {
+  .device-caption {
+    text-align: center;
+    font-size: 0.78125rem;
+    color: var(--ink-light-muted);
+  }
+
+  .device-caption-light {
+    text-align: center;
+    font-size: 0.78125rem;
+    color: var(--ink-muted);
+  }
+
+  /* Metrics strip — 1 col mobile, 2x2 tablet, 4x1 desktop (zero orphan cell) */
+  .metrics-band {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding-block: var(--space-6);
+    border-block: 1px solid var(--line-dark);
+  }
+
+  @media (min-width: 34rem) {
+    .metrics-band {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .metrics-band {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .metric-cell {
+    display: grid;
+    gap: 0.25rem;
     min-width: 0;
   }
 
-  .spec-heading {
-    font-size: 0.9375rem;
+  .metric-value {
+    font-family: var(--font-display);
+    font-size: clamp(1.1875rem, 1.8vw, 1.45rem);
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
+    color: var(--accent-clinical);
+  }
+
+  .metric-label {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--ink-light-secondary);
+  }
+
+  /* Narrative 2-column bands */
+  .case-narrative {
+    display: grid;
+    gap: clamp(2rem, 4.5vw, 4rem);
+    margin-block-start: clamp(2.25rem, 4.5vw, 3.25rem);
+  }
+
+  @media (min-width: 56rem) {
+    .case-narrative {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+  }
+
+  .narrative-col {
+    min-width: 0;
+  }
+
+  .narrative-heading {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-block-end: var(--space-4);
+  }
+
+  .narrative-heading-dark {
+    font-size: 1.125rem;
+    font-weight: 700;
     color: var(--ink-primary);
-    margin-block-end: var(--space-3);
+    margin-block-end: var(--space-4);
   }
 
-  .spec-heading-spaced {
-    margin-block-start: var(--space-6);
+  .narrative-body {
+    font-size: 1.03125rem;
+    line-height: 1.66;
+    color: var(--ink-light);
+    max-width: 60ch;
   }
 
-  .spec-body {
-    font-size: 0.9875rem;
-    line-height: 1.64;
+  .narrative-body-muted {
+    margin-block-start: var(--space-3);
+    color: var(--ink-light-secondary);
+  }
+
+  .narrative-body-dark {
+    font-size: 1.03125rem;
+    line-height: 1.66;
     color: var(--ink-primary);
-    max-width: 62ch;
+    max-width: 60ch;
   }
 
-  .spec-body-lead {
-    margin-block-start: var(--space-5);
-  }
-
-  .spec-body-secondary {
+  .narrative-body-dark-muted {
     margin-block-start: var(--space-3);
     color: var(--ink-secondary);
   }
 
-  .spec-list {
+  .narrative-list {
     display: grid;
     gap: var(--space-3);
-    color: var(--ink-secondary);
-    font-size: 0.9625rem;
-    line-height: 1.58;
+    font-size: 0.9875rem;
+    line-height: 1.62;
   }
 
-  .spec-list li {
+  .narrative-list li {
     position: relative;
-    padding-inline-start: 1.125rem;
+    padding-inline-start: 1.25rem;
   }
 
-  .spec-list li::before {
+  .narrative-list li::before {
     content: '';
     position: absolute;
     inset-inline-start: 0;
-    inset-block-start: 0.62em;
-    width: 0.4375rem;
-    height: 1.5px;
-    background-color: var(--accent);
+    inset-block-start: 0.65em;
+    width: 0.5rem;
+    height: 1.75px;
   }
 
-  .proof-list {
-    display: grid;
-    border-block-start: 1px solid var(--line-subtle);
+  .narrative-list-clinical {
+    color: var(--ink-light-secondary);
   }
 
-  .proof-list li {
-    padding-block: 0.625rem;
-    border-block-end: 1px solid var(--line-subtle);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--ink-primary);
+  .narrative-list-clinical li::before {
+    background-color: var(--accent-clinical);
   }
 
-  .stack-line {
+  .narrative-list-cobalt {
+    color: var(--ink-secondary);
+  }
+
+  .narrative-list-cobalt li::before {
+    background-color: var(--accent-cobalt);
+  }
+
+  .narrative-list-gallery {
     margin-block-start: var(--space-5);
-    padding-block-start: var(--space-3);
+    color: var(--ink-light-secondary);
+  }
+
+  .narrative-list-gallery li::before {
+    background-color: var(--accent-gallery);
+  }
+
+  .narrative-stack {
+    margin-block-start: var(--space-6);
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--line-dark);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: var(--ink-light-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .narrative-stack-light {
+    margin-block-start: var(--space-6);
+    padding-block-start: var(--space-4);
     border-block-start: 1px solid var(--line-subtle);
     font-size: 0.8125rem;
-    line-height: 1.65;
+    line-height: 1.7;
     color: var(--ink-muted);
     overflow-wrap: anywhere;
   }
 
-  /* Case 2: Pointly asymmetric split (text left, plate right) */
-  .case-split {
+  /* =============================================
+     CHAPTER 2: POINTLY 2-TIER EDITORIAL STAGE (ZERO TEXT OCCLUSION)
+     ============================================= */
+  .pointly-hero-stage {
     display: grid;
-    gap: clamp(2rem, 4.5vw, 3.5rem);
-    padding-block: clamp(3rem, 6vw, 4.75rem);
-    border-block-end: 1px solid var(--line-strong);
-    align-items: start;
+    gap: var(--space-6);
+    align-items: end;
   }
 
-  @media (min-width: 60rem) {
-    .case-split {
-      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.16fr);
-    }
-  }
-
-  .split-media,
-  .split-content {
+  .pointly-desktop,
+  .pointly-detail,
+  .pointly-phone {
+    margin: 0;
     min-width: 0;
   }
 
-  .split-actions {
-    margin-block-start: var(--space-6);
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
+  .pointly-desktop,
+  .pointly-detail {
+    background-color: #0d1526;
   }
 
-  /* Responsive architectural flow diagram — legible at 320px and 1440px */
+  .light-figcap {
+    padding: 0.65rem 0.9rem;
+    font-size: 0.78125rem;
+    color: #c5d1e3;
+    background-color: #0c1322;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .pointly-phone {
+    justify-self: center;
+    width: min(100%, 15.5rem);
+    display: grid;
+    gap: var(--space-3);
+    z-index: 3;
+  }
+
+  @media (min-width: 62rem) {
+    .pointly-hero-stage {
+      grid-template-columns: minmax(0, 1fr) 16.5rem;
+      gap: 0;
+      padding-block-end: 1rem;
+    }
+
+    .pointly-phone {
+      width: 17.5rem;
+      margin-inline-start: -2.25rem;
+      margin-block-end: -1rem;
+    }
+  }
+
+  .pointly-ops-row {
+    display: grid;
+    gap: var(--space-6);
+    margin-block-start: clamp(2rem, 4.5vw, 3.25rem);
+    align-items: stretch;
+  }
+
+  @media (min-width: 56rem) {
+    .pointly-ops-row {
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: var(--space-6);
+      align-items: center;
+    }
+  }
+
+  /* Responsive transactional pipeline */
   .arch-flow {
-    margin: var(--space-4) 0 0;
-    padding: var(--space-4);
+    margin: 0;
+    padding: var(--space-5);
     background-color: var(--bg-elevated);
     border: 1px solid var(--line-subtle);
     border-radius: var(--radius-md);
+    min-width: 0;
   }
 
-  .arch-diagram-label {
-    font-size: 0.78125rem;
+  .arch-flow-label {
+    font-size: 0.8125rem;
     color: var(--ink-muted);
-    margin-block-end: var(--space-3);
+    margin-block-end: var(--space-4);
   }
 
   .flow-steps {
@@ -628,16 +856,9 @@ const pointlyFlow = [
     gap: var(--space-2);
   }
 
-  @media (min-width: 28rem) {
+  @media (min-width: 30rem) {
     .flow-steps {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-3);
-    }
-  }
-
-  @media (min-width: 68rem) {
-    .flow-steps {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: var(--space-3);
     }
   }
@@ -645,8 +866,8 @@ const pointlyFlow = [
   .flow-step {
     position: relative;
     display: grid;
-    gap: 0.2rem;
-    padding: 0.7rem 0.75rem;
+    gap: 0.25rem;
+    padding: 0.9rem 1rem;
     border-radius: var(--radius-sm);
     background-color: var(--bg-paper);
     border: 1px solid var(--line-subtle);
@@ -654,23 +875,23 @@ const pointlyFlow = [
   }
 
   .flow-step-accent {
-    background-color: var(--accent-soft);
-    border-color: rgba(29, 78, 216, 0.35);
+    background-color: var(--accent-cobalt-soft);
+    border-color: rgba(29, 78, 216, 0.32);
   }
 
   .flow-step-title {
-    font-size: 0.8125rem;
+    font-size: 0.84375rem;
     font-weight: 500;
     color: var(--ink-primary);
     overflow-wrap: anywhere;
   }
 
   .flow-step-accent .flow-step-title {
-    color: var(--accent-hover);
+    color: var(--accent-cobalt-hover);
   }
 
   .flow-step-detail {
-    font-size: 0.78125rem;
+    font-size: 0.8125rem;
     color: var(--ink-muted);
   }
 
@@ -678,127 +899,92 @@ const pointlyFlow = [
     display: none;
   }
 
-  @media (min-width: 68rem) {
-    .flow-connector {
-      display: grid;
-      place-items: center;
-      position: absolute;
-      inset-inline-end: -0.75rem;
-      inset-block-start: 50%;
-      transform: translateY(-50%);
-      width: 0.75rem;
-      font-size: 0.8125rem;
-      color: var(--ink-muted);
-      pointer-events: none;
-    }
-  }
-
-  /* Cases 3 & 4: Asymmetric Editorial Diptych */
-  .case-diptych {
-    display: grid;
-    gap: clamp(2.5rem, 5vw, 3.5rem);
-    padding-block-start: clamp(3rem, 6vw, 4.75rem);
-  }
-
-  @media (min-width: 56rem) {
-    .case-diptych {
-      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-      gap: clamp(2rem, 4vw, 3.5rem);
-    }
-  }
-
-  .diptych-item {
-    display: grid;
-    align-content: start;
-    gap: var(--space-5);
-    min-width: 0;
-  }
-
-  .diptych-head {
-    min-width: 0;
-  }
-
-  .editorial-plate {
+  /* =============================================
+     CHAPTER 3: JULIETA PHOTOGRAPHY CINEMA GALLERY
+     ============================================= */
+  .gallery-panorama {
     margin: 0;
-    padding: var(--space-5);
-    border-radius: var(--radius-md);
+  }
+
+  .gallery-counter {
     display: grid;
-    gap: var(--space-4);
-    color: var(--ink-on-plate);
+    gap: clamp(2.25rem, 5vw, 4rem);
+    margin-block-start: clamp(2.5rem, 5.5vw, 4.5rem);
+    align-items: start;
   }
 
-  .editorial-plate-warm {
-    background-color: #161311;
-    color: #f4efe8;
+  @media (min-width: 62rem) {
+    .gallery-counter {
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    }
   }
 
-  .editorial-plate-warm .editorial-plate-art {
-    color: #dfb06d;
-  }
-
-  .editorial-plate-mono {
-    background-color: #111418;
-    color: #edf1f5;
-  }
-
-  .editorial-plate-mono .editorial-plate-art {
-    color: #a4bde2;
-  }
-
-  .editorial-plate-top,
-  .editorial-plate-foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-2) var(--space-4);
-  }
-
-  .editorial-plate-kind,
-  .editorial-plate-loc,
-  .editorial-plate-spec {
-    font-size: 0.78125rem;
-    opacity: 0.86;
-  }
-
-  .editorial-plate-art {
-    width: 100%;
-    height: auto;
-    border-block: 1px solid rgba(255, 255, 255, 0.12);
-    padding-block: var(--space-2);
-  }
-
-  .editorial-plate-title {
-    font-family: var(--font-display);
-    font-size: 1.125rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-  }
-
-  .diptych-body {
+  .gallery-visuals {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-5);
+    align-items: end;
     min-width: 0;
   }
 
-  .diptych-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-block-start: var(--space-2);
+  @media (min-width: 48rem) {
+    .gallery-visuals {
+      grid-template-columns: minmax(0, 1fr) 13.75rem;
+      gap: 0;
+    }
   }
 
-  .availability-note {
-    margin-block-start: var(--space-1);
+  .gallery-sheet {
+    margin: 0;
+  }
+
+  .gallery-phone {
+    margin: 0;
+    justify-self: center;
+    width: min(100%, 14.5rem);
+    display: grid;
+    gap: var(--space-3);
+    z-index: 3;
+  }
+
+  @media (min-width: 48rem) {
+    .gallery-phone {
+      width: 15.25rem;
+      margin-inline-start: -2.75rem;
+      margin-block-end: -0.75rem;
+    }
+  }
+
+  .gallery-spec {
+    min-width: 0;
+  }
+
+  .gallery-metrics {
+    margin: var(--space-6) 0 0;
+    border-block-start: 1px solid var(--line-dark);
+  }
+
+  .gallery-metric-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.46fr) minmax(0, 0.54fr);
+    gap: var(--space-3);
+    padding-block: 0.7rem;
+    border-block-end: 1px solid var(--line-dark);
     font-size: 0.875rem;
-    line-height: 1.55;
-    color: var(--ink-muted);
+  }
+
+  .gallery-metric-row dt {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--accent-gallery);
+  }
+
+  .gallery-metric-row dd {
+    margin: 0;
+    color: var(--ink-light-secondary);
   }
 
   @media (max-width: 30rem) {
-    .case-links .btn,
-    .split-actions .btn,
-    .diptych-links .btn {
+    .chapter-ctas .btn {
       width: 100%;
     }
   }

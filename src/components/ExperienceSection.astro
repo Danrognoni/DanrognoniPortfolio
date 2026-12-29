@@ -1,41 +1,31 @@
 ---
+import { Image } from 'astro:assets';
+import bycodeDesktop from '../assets/projects/bycode-desktop.png';
 import { EXPERIENCE, PROFILE } from '../data/portfolio';
 ---
 
-<section id="experiencia" class="section-band section-anchor" aria-labelledby="experiencia-heading">
-  <div class="wrap exp-grid">
-    <div class="exp-rail">
-      <h2 id="experiencia-heading" class="section-title">Experiencia</h2>
-
-      <div class="exp-identity">
-        <h3 class="exp-company">{EXPERIENCE.company}</h3>
-        <p class="exp-role">{EXPERIENCE.role}</p>
-        <p class="exp-meta mono tabular">
+<section id="experiencia" class="chapter-bycode section-anchor" aria-labelledby="experiencia-heading">
+  <div class="wrap">
+    <div class="bycode-top">
+      <div class="bycode-copy">
+        <h2 id="experiencia-heading" class="bycode-title">{EXPERIENCE.company}</h2>
+        <p class="bycode-role">{EXPERIENCE.role}</p>
+        <p class="bycode-meta mono tabular">
           <span>{EXPERIENCE.period}</span>
           <span aria-hidden="true">·</span>
           <span>{EXPERIENCE.location}</span>
         </p>
-        <p class="exp-summary">{EXPERIENCE.teamContext}</p>
+        <p class="bycode-summary">{EXPERIENCE.teamContext}</p>
 
-        <div class="exp-links">
-          <a
-            class="btn btn-tonal"
-            href={PROFILE.links.bycode}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+        <div class="bycode-links">
+          <a class="btn btn-light" href={PROFILE.links.bycode} target="_blank" rel="noopener noreferrer">
             <span translate="no">bycode.com.ar</span>
             <svg class="btn-icon btn-icon-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17 17 7" />
               <path d="M8 7h9v9" />
             </svg>
           </a>
-          <a
-            class="btn btn-tonal"
-            href={PROFILE.links.bycodeStudio}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a class="btn btn-dark-tonal" href={PROFILE.links.bycodeStudio} target="_blank" rel="noopener noreferrer">
             <span translate="no">studio.bycode.com.ar</span>
             <svg class="btn-icon btn-icon-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17 17 7" />
@@ -44,14 +34,27 @@ import { EXPERIENCE, PROFILE } from '../data/portfolio';
           </a>
         </div>
       </div>
+
+      <figure class="bycode-visual screen-frame scroll-unveil">
+        <Image
+          src={bycodeDesktop}
+          alt="Captura real del sitio de ByCode Software mostrando el ecosistema unificado de Pointly, DoctorChart y ByCode Studio."
+          widths={[560, 960, 1400]}
+          sizes="(max-width: 960px) 94vw, 620px"
+          quality={82}
+          loading="lazy"
+        />
+      </figure>
     </div>
 
-    <div class="exp-tracks">
+    <div class="bycode-tracks">
       {
         EXPERIENCE.tracks.map((track) => (
-          <article class="track-row">
-            <h3 class="track-title">{track.title}</h3>
-            <p class="track-summary">{track.summary}</p>
+          <article class="track-band">
+            <div class="track-head">
+              <h3 class="track-title">{track.title}</h3>
+              <p class="track-summary">{track.summary}</p>
+            </div>
             <ul class="track-list">
               {track.highlights.map((item) => (
                 <li>{item}</li>
@@ -65,75 +68,113 @@ import { EXPERIENCE, PROFILE } from '../data/portfolio';
 </section>
 
 <style>
-  .exp-grid {
+  .chapter-bycode {
+    background-color: var(--stage-bycode);
+    color: var(--ink-light);
+    padding-block: clamp(4rem, 9vw, 7.5rem);
+    border-block-start: 1px solid rgba(129, 140, 248, 0.16);
+  }
+
+  .bycode-top {
     display: grid;
-    gap: clamp(2.25rem, 5vw, 4rem);
-    align-items: start;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
   }
 
   @media (min-width: 60rem) {
-    .exp-grid {
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    .bycode-top {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     }
   }
 
-  .exp-rail,
-  .exp-tracks {
+  .bycode-copy,
+  .bycode-visual {
     min-width: 0;
   }
 
-  .exp-identity {
-    margin-block-start: var(--space-6);
-    padding-block-start: var(--space-6);
-    border-block-start: 2px solid var(--ink-primary);
-  }
-
-  .exp-company {
-    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  .bycode-title {
+    font-size: clamp(2.1rem, 4.5vw, 3.5rem);
     font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+    color: #ffffff;
   }
 
-  .exp-role {
-    margin-block-start: var(--space-2);
-    font-size: 1.03125rem;
+  .bycode-role {
+    margin-block-start: var(--space-3);
+    font-family: var(--font-display);
+    font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
     font-weight: 600;
-    color: var(--ink-secondary);
+    color: var(--accent-bycode);
   }
 
-  .exp-meta {
+  .bycode-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem 0.5rem;
+    gap: 0.35rem 0.55rem;
     margin-block-start: var(--space-3);
     font-size: 0.8125rem;
-    color: var(--ink-muted);
+    color: var(--ink-light-muted);
   }
 
-  .exp-summary {
+  .bycode-summary {
     margin-block-start: var(--space-5);
-    font-size: 1rem;
-    line-height: 1.65;
-    color: var(--ink-secondary);
-    max-width: 48ch;
+    font-size: 1.03125rem;
+    line-height: 1.66;
+    color: var(--ink-light-secondary);
+    max-width: 54ch;
   }
 
-  .exp-links {
+  .bycode-links {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
     margin-block-start: var(--space-6);
   }
 
-  .exp-tracks {
-    display: grid;
-    border-block-start: 1px solid var(--line-strong);
+  .bycode-visual {
+    margin: 0;
+    transition: transform var(--dur-base) var(--ease-expo);
   }
 
-  .track-row {
-    padding-block: clamp(1.5rem, 3.2vw, 2.25rem);
-    border-block-end: 1px solid var(--line-subtle);
+  @media (hover: hover) and (pointer: fine) {
+    .bycode-visual:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  /* Architectural horizontal engineering tracks */
+  .bycode-tracks {
+    display: grid;
+    gap: var(--space-4);
+    margin-block-start: clamp(3rem, 6vw, 4.75rem);
+  }
+
+  .track-band {
+    display: grid;
+    gap: var(--space-5);
+    padding: clamp(1.5rem, 3.2vw, 2.25rem);
+    border-radius: var(--radius-md);
+    background-color: var(--stage-bycode-surface);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .track-band:hover {
+      background-color: #171c2e;
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .track-band {
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: var(--space-8);
+      align-items: start;
+    }
+  }
+
+  .track-head {
+    min-width: 0;
   }
 
   .track-title {
@@ -141,28 +182,28 @@ import { EXPERIENCE, PROFILE } from '../data/portfolio';
     font-weight: 700;
     letter-spacing: -0.015em;
     line-height: 1.2;
+    color: #ffffff;
   }
 
   .track-summary {
     margin-block-start: var(--space-2);
-    font-size: 1rem;
+    font-size: 0.96875rem;
     line-height: 1.6;
-    color: var(--ink-secondary);
-    max-width: 60ch;
+    color: var(--ink-light-muted);
+    max-width: 48ch;
   }
 
   .track-list {
     display: grid;
     gap: var(--space-3);
-    margin-block-start: var(--space-4);
-    font-size: 0.96875rem;
-    line-height: 1.6;
-    color: var(--ink-primary);
+    font-size: 0.9875rem;
+    line-height: 1.62;
+    color: var(--ink-light-secondary);
   }
 
   .track-list li {
     position: relative;
-    padding-inline-start: 1.125rem;
+    padding-inline-start: 1.25rem;
   }
 
   .track-list li::before {
@@ -170,13 +211,13 @@ import { EXPERIENCE, PROFILE } from '../data/portfolio';
     position: absolute;
     inset-inline-start: 0;
     inset-block-start: 0.65em;
-    width: 0.4375rem;
-    height: 1.5px;
-    background-color: var(--accent);
+    width: 0.5rem;
+    height: 1.75px;
+    background-color: var(--accent-bycode);
   }
 
   @media (max-width: 30rem) {
-    .exp-links .btn {
+    .bycode-links .btn {
       width: 100%;
     }
   }

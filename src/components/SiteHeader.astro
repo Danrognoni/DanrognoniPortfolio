@@ -3,9 +3,9 @@ import { PROFILE } from '../data/portfolio';
 import { withBase } from '../utils/url';
 
 const navLinks = [
-  { href: '#proyectos', label: 'Proyectos' },
-  { href: '#experiencia', label: 'Experiencia' },
-  { href: '#capacidades', label: 'Capacidades' },
+  { href: '#obra', label: 'Obra' },
+  { href: '#experiencia', label: 'ByCode' },
+  { href: '#capacidades', label: 'Stack' },
   { href: '#contacto', label: 'Contacto' },
 ] as const;
 
@@ -31,8 +31,8 @@ const cvUrl = withBase(PROFILE.cvHref);
           ))
         }
       </ul>
-      <a class="btn btn-tonal nav-cv" href={cvUrl} download>
-        <span>CV</span>
+      <a class="btn btn-dark-tonal nav-cv" href={cvUrl} download>
+        <span>CV PDF</span>
         <svg class="btn-icon btn-icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 4v12" />
           <path d="m7 12 5 5 5-5" />
@@ -43,11 +43,11 @@ const cvUrl = withBase(PROFILE.cvHref);
 
     <details class="nav-mobile" data-nav-drawer>
       <summary class="nav-toggle" aria-label="Abrir menú de navegación">
-        <span class="nav-toggle-label">Menú</span>
+        <span>Menú</span>
         <svg class="nav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <path class="bar-top" d="M4 7h16" />
-          <path class="bar-mid" d="M4 12h16" />
-          <path class="bar-bot" d="M4 17h16" />
+          <path d="M4 7h16" />
+          <path d="M4 12h16" />
+          <path d="M4 17h16" />
         </svg>
       </summary>
       <nav class="nav-mobile-panel" aria-label="Navegación móvil">
@@ -63,15 +63,18 @@ const cvUrl = withBase(PROFILE.cvHref);
           }
         </ul>
         <div class="nav-mobile-actions">
-          <a class="btn btn-primary nav-mobile-cta" href={cvUrl} download>
+          <a class="btn btn-light nav-mobile-cta" href={cvUrl} download>
             <span>{PROFILE.cvLabel}</span>
           </a>
-          <a class="btn btn-tonal nav-mobile-cta" href={`mailto:${PROFILE.email}`}>
+          <a class="btn btn-dark-tonal nav-mobile-cta" href={`mailto:${PROFILE.email}`}>
             <span>Escribir correo</span>
           </a>
         </div>
       </nav>
     </details>
+  </div>
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar"></div>
   </div>
 </header>
 
@@ -79,11 +82,11 @@ const cvUrl = withBase(PROFILE.cvHref);
   .site-header {
     position: sticky;
     top: 0;
-    z-index: 90;
-    background-color: rgba(244, 245, 243, 0.92);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-block-end: 1px solid var(--line-subtle);
+    z-index: 95;
+    background-color: rgba(9, 11, 15, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-block-end: 1px solid var(--line-dark);
   }
 
   .header-inner {
@@ -97,21 +100,21 @@ const cvUrl = withBase(PROFILE.cvHref);
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.625rem;
+    gap: 0.65rem;
     min-height: 2.75rem;
     text-decoration: none;
-    color: var(--ink-primary);
+    color: var(--ink-light);
     flex-shrink: 0;
   }
 
   .brand-mark {
     display: inline-grid;
     place-items: center;
-    width: 1.875rem;
-    height: 1.875rem;
-    border-radius: 5px;
-    background-color: var(--ink-primary);
-    color: var(--bg-paper);
+    width: 1.95rem;
+    height: 1.95rem;
+    border-radius: 6px;
+    background-color: var(--ink-light);
+    color: var(--stage-obsidian);
     font-family: var(--font-display);
     font-size: 0.8125rem;
     font-weight: 700;
@@ -128,41 +131,41 @@ const cvUrl = withBase(PROFILE.cvHref);
   .nav-desktop {
     display: none;
     align-items: center;
-    gap: var(--space-6);
+    gap: var(--space-5);
   }
 
   .nav-list {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-1);
   }
 
   .nav-link {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    padding-inline: 0.75rem;
+    padding-inline: 0.85rem;
     border-radius: var(--radius-sm);
     font-size: 0.9375rem;
     font-weight: 500;
-    color: var(--ink-secondary);
+    color: var(--ink-light-secondary);
     text-decoration: none;
     transition:
       background-color var(--dur-fast) var(--ease-out),
       color var(--dur-fast) var(--ease-out);
   }
 
-  .nav-link:hover,
-  .nav-link[aria-current='location'] {
-    color: var(--ink-primary);
-    background-color: var(--bg-tonal);
+  .nav-link:hover {
+    color: #ffffff;
+    background-color: var(--tonal-dark);
   }
 
   .nav-cv {
-    padding-inline: 0.95rem;
+    min-height: 2.75rem;
+    padding: 0.55rem 1rem;
   }
 
-  /* Native details/summary mobile drawer — works with zero JS */
+  /* Native details/summary mobile drawer */
   .nav-mobile {
     position: relative;
   }
@@ -174,10 +177,10 @@ const cvUrl = withBase(PROFILE.cvHref);
     gap: 0.5rem;
     min-width: 2.75rem;
     min-height: 2.75rem;
-    padding: 0.5rem 0.875rem;
+    padding: 0.5rem 0.9rem;
     border-radius: var(--radius-sm);
-    background-color: var(--bg-tonal);
-    color: var(--ink-primary);
+    background-color: var(--tonal-dark);
+    color: var(--ink-light);
     font-size: 0.9375rem;
     font-weight: 600;
     cursor: pointer;
@@ -190,7 +193,12 @@ const cvUrl = withBase(PROFILE.cvHref);
   }
 
   .nav-toggle:hover {
-    background-color: var(--bg-tonal-hover);
+    background-color: var(--tonal-dark-hover);
+  }
+
+  .nav-mobile[open] .nav-toggle {
+    background-color: var(--ink-light);
+    color: var(--stage-obsidian);
   }
 
   .nav-toggle-icon {
@@ -199,42 +207,37 @@ const cvUrl = withBase(PROFILE.cvHref);
     flex-shrink: 0;
   }
 
-  .nav-mobile[open] .nav-toggle {
-    background-color: var(--ink-primary);
-    color: var(--bg-elevated);
-  }
-
   .nav-mobile-panel {
     position: fixed;
     inset-block-start: var(--header-h);
     inset-inline: 0;
     padding: var(--space-5) max(var(--gutter), env(safe-area-inset-right)) calc(var(--space-6) + env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
-    background-color: var(--bg-paper);
-    border-block-end: 1px solid var(--line-strong);
-    box-shadow: 0 20px 44px rgba(17, 20, 23, 0.14);
+    background-color: #0d1016;
+    border-block-end: 1px solid var(--line-dark-strong);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     overscroll-behavior: contain;
   }
 
   .nav-mobile-list {
     display: grid;
-    border-block-start: 1px solid var(--line-subtle);
+    border-block-start: 1px solid var(--line-dark);
   }
 
   .nav-mobile-link {
     display: flex;
     align-items: center;
-    min-height: 3.125rem;
+    min-height: 3.25rem;
     padding-block: 0.5rem;
-    border-block-end: 1px solid var(--line-subtle);
+    border-block-end: 1px solid var(--line-dark);
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1.35rem;
     font-weight: 600;
     text-decoration: none;
-    color: var(--ink-primary);
+    color: var(--ink-light);
   }
 
   .nav-mobile-link:hover {
-    color: var(--accent);
+    color: var(--accent-clinical);
   }
 
   .nav-mobile-actions {
@@ -245,6 +248,23 @@ const cvUrl = withBase(PROFILE.cvHref);
 
   .nav-mobile-cta {
     width: 100%;
+  }
+
+  /* Pure CSS scroll-driven progress line (0 KB JS) */
+  .scroll-progress-track {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    height: 2px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .scroll-progress-bar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-clinical) 0%, var(--accent-hero) 55%, var(--accent-gallery) 100%);
+    transform: scaleX(0);
   }
 
   @media (min-width: 50rem) {

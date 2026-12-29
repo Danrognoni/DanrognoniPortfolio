@@ -2,12 +2,12 @@
 import { CAPABILITIES } from '../data/portfolio';
 ---
 
-<section id="capacidades" class="section-band section-anchor" aria-labelledby="capacidades-heading">
+<section id="capacidades" class="chapter-capabilities chapter-light section-anchor" aria-labelledby="capacidades-heading">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="capacidades-heading" class="section-title">Capacidades técnicas</h2>
-      <p class="section-lead">
-        Herramientas y lenguajes agrupados por dominio de ingeniería, reflejando el stack efectivamente utilizado en producción.
+    <div class="cap-head">
+      <h2 id="capacidades-heading" class="cap-title">Capacidades técnicas</h2>
+      <p class="cap-lead">
+        Tecnologías agrupadas por dominio de arquitectura, reflejando el stack utilizado en producción.
       </p>
     </div>
 
@@ -19,7 +19,7 @@ import { CAPABILITIES } from '../data/portfolio';
               <h3 class="cap-name">{row.domain}</h3>
               <p class="cap-focus">{row.focus}</p>
             </div>
-            <p class="cap-tech" translate="no">
+            <p class="cap-tech mono" translate="no">
               {row.technologies.join(' · ')}
             </p>
           </div>
@@ -30,6 +30,41 @@ import { CAPABILITIES } from '../data/portfolio';
 </section>
 
 <style>
+  .chapter-capabilities {
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    padding-block: clamp(4rem, 8.5vw, 6.5rem) clamp(2.75rem, 5.5vw, 4.5rem);
+  }
+
+  .cap-head {
+    display: grid;
+    gap: var(--space-4);
+    margin-block-end: clamp(2rem, 4vw, 3rem);
+  }
+
+  @media (min-width: 56rem) {
+    .cap-head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+      align-items: end;
+      gap: var(--space-8);
+    }
+  }
+
+  .cap-title {
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    line-height: 1.06;
+    color: var(--ink-primary);
+  }
+
+  .cap-lead {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+    max-width: 54ch;
+  }
+
   .cap-ledger {
     border-block-start: 2px solid var(--ink-primary);
   }
@@ -37,14 +72,21 @@ import { CAPABILITIES } from '../data/portfolio';
   .cap-row {
     display: grid;
     gap: var(--space-3);
-    padding-block: clamp(1.25rem, 2.8vw, 1.75rem);
+    padding: clamp(1.25rem, 2.8vw, 1.75rem) 0.5rem;
     border-block-end: 1px solid var(--line-subtle);
     align-items: baseline;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cap-row:hover {
+      background-color: rgba(16, 19, 23, 0.035);
+    }
   }
 
   @media (min-width: 54rem) {
     .cap-row {
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
       gap: var(--space-8);
     }
   }
@@ -54,9 +96,10 @@ import { CAPABILITIES } from '../data/portfolio';
   }
 
   .cap-name {
-    font-size: 1.15625rem;
+    font-size: 1.1875rem;
     font-weight: 700;
     letter-spacing: -0.015em;
+    color: var(--ink-primary);
   }
 
   .cap-focus {
@@ -68,7 +111,6 @@ import { CAPABILITIES } from '../data/portfolio';
   }
 
   .cap-tech {
-    font-family: var(--font-mono);
     font-size: 0.875rem;
     line-height: 1.75;
     color: var(--ink-primary);

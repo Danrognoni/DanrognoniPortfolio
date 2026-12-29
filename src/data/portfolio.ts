@@ -4,19 +4,24 @@ export interface ProjectLink {
   kind: 'live' | 'code';
 }
 
+export interface ProjectMetric {
+  value: string;
+  label: string;
+}
+
 export interface ProjectCaseStudy {
   id: string;
   name: string;
+  shortName: string;
   category: string;
   scope: string;
-  indexSummary: string;
+  deckSummary: string;
   context: string;
   problem: string;
   decisions: string[];
-  differentiation: string[];
+  metrics: ProjectMetric[];
   stack: string[];
   links: ProjectLink[];
-  availabilityNote?: string;
 }
 
 export interface ExperienceTrack {
@@ -33,15 +38,17 @@ export interface CapabilityDomain {
 
 export const PROFILE = {
   name: 'Dante Rognoni',
+  firstName: 'Dante',
+  lastName: 'Rognoni',
   role: 'Ingeniero de software full-stack',
   affiliation: 'Co-Founder en ByCode Software',
   location: 'Mar del Plata, Argentina (UTC-3)',
-  availability: 'Remoto LATAM / Internacional · Híbrido local',
+  availability: 'Remoto LATAM / Internacional · Híbrido',
   headlineSummary:
-    'Diseño, construyo y opero productos SaaS multi-tenant en producción y plataformas web a medida: desde API Gateways en Go y bases PostgreSQL con Row-Level Security hasta frontends modernos y pipelines de IA local.',
+    'Diseño, construyo y opero sistemas SaaS multi-tenant en producción y plataformas web a medida: desde API Gateways en Go y PostgreSQL con Row-Level Security hasta interfaces rápidas en Angular, Astro y pipelines de IA local.',
   metaTitle: 'Dante Rognoni — Ingeniero de software full-stack',
   metaDescription:
-    'Portfolio de Dante Rognoni, Full-Stack Software Engineer y Co-Founder de ByCode Software. Sistemas SaaS en producción (DoctorChart, Pointly), Go, PostgreSQL RLS, Angular, Next.js, Astro y pipelines de IA local.',
+    'Portfolio de Dante Rognoni, Full-Stack Software Engineer y Co-Founder de ByCode Software. Productos SaaS en producción (DoctorChart, TurnosMédicos, Pointly), Julieta Photography, Go, PostgreSQL RLS, Angular, Astro e IA local.',
   email: 'danrognoni@outlook.es',
   cvHref: 'CV_Dante_Rognoni_FullStack.pdf',
   cvLabel: 'Descargar CV (PDF)',
@@ -57,24 +64,25 @@ export const PROJECTS: readonly ProjectCaseStudy[] = [
   {
     id: 'doctorchart',
     name: 'DoctorChart & TurnosMédicos',
+    shortName: 'DoctorChart',
     category: 'SaaS EHR multi-especialidad y portal público de turnos',
     scope: 'Producto en producción · ByCode Software',
-    indexSummary: 'PostgreSQL RLS (55 tablas) · Go 1.27 · D3.js OMS',
+    deckSummary: 'PostgreSQL RLS · 55 tablas · Curvas pediátricas OMS',
     context:
-      'Plataforma clínica para gestión de historias clínicas electrónicas por especialidad conectada a un portal público independiente de reserva de turnos online sin cuentas obligatorias.',
+      'Plataforma de historias clínicas electrónicas multi-especialidad conectada a un portal público independiente de reserva de turnos online sin cuentas ni contraseñas obligatorias.',
     problem:
-      'Garantizar aislamiento estricto entre consultorios, especialidades y roles de secretaría sin delegar la seguridad únicamente a filtros de aplicación, manteniendo agilidad en consulta y exportación documental.',
+      'Aislar datos clínicos entre consultorios, especialidades y secretaría directamente en el motor de base de datos, sin comprometer la velocidad de consulta ni la exportación de documentos clínicos.',
     decisions: [
       'Aislamiento multi-tenant y por especialidad a nivel de motor mediante PostgreSQL Row-Level Security (RLS) sobre 55 tablas, 70 claves foráneas y roles de ejecución restringidos.',
-      'Backend en Go 1.27 (net/http y pgxpool) con bloqueo optimista, almacenamiento privado de estudios en Cloudflare R2/S3 y generación de PDFs clínicos UTF-8.',
-      'Visualización de 20 curvas pediátricas LMS de la OMS en SVG con D3.js dentro de una aplicación clínica en Angular 22 (Signals y Signal Forms).',
-      'Portal público TurnosMédicos desacoplado en Astro 7 + Preact desplegado en Cloudflare Workers para reserva ágil y consulta de turnos.',
+      'Backend en Go 1.27 (net/http y pgxpool) con bloqueo optimista, estudios médicos privados en Cloudflare R2/S3 y generación de PDFs clínicos UTF-8.',
+      'Visualización de 20 curvas pediátricas LMS de la OMS en SVG con D3.js dentro del espacio clínico construido en Angular 22 (Signals y Signal Forms).',
+      'Portal público TurnosMédicos desacoplado en Astro 7 + Preact sobre Cloudflare Workers para búsqueda por especialidad, ubicación y teleconsulta.',
     ],
-    differentiation: [
-      '55 tablas y 70 FKs con PostgreSQL RLS',
-      '20 curvas pediátricas OMS en SVG (D3.js)',
-      'Estudios privados en Cloudflare R2 / S3',
-      'Portal público SSR en Astro 7 + Preact',
+    metrics: [
+      { value: '55 tablas · 70 FKs', label: 'Aislamiento PostgreSQL RLS' },
+      { value: '20 curvas OMS', label: 'Gráficos LMS en SVG con D3.js' },
+      { value: 'Cloudflare R2', label: 'Estudios privados y PDFs UTF-8' },
+      { value: 'Angular 22 + Astro 7', label: 'EHR clínico y portal SSR' },
     ],
     stack: [
       'Go 1.27',
@@ -100,24 +108,25 @@ export const PROJECTS: readonly ProjectCaseStudy[] = [
   {
     id: 'pointly',
     name: 'Pointly',
+    shortName: 'Pointly',
     category: 'SaaS de fidelización y billetera digital QR',
     scope: 'Producto en producción · ByCode Software',
-    indexSummary: 'Ledger append-only · Idempotencia atómica · Outbox',
+    deckSummary: 'Ledger append-only · Idempotencia atómica · Billetera móvil',
     context:
-      'Sistema de puntos, catálogo de premios, motor de promociones y billetera QR pensada para comercios físicos y sus clientes desde el celular sin instalar aplicaciones.',
+      'Sistema de puntos, catálogo de premios, promociones y billetera digital QR para comercios físicos, pensado para que el cliente consulte y canjee desde su celular sin instalar apps.',
     problem:
-      'Evitar acreditaciones duplicadas ante reintentos de red en mostrador, desincronización de cuotas comerciales o pérdida de notificaciones críticas cuando fallan servicios externos.',
+      'Impedir acreditaciones duplicadas ante reintentos de red en mostrador, mantener trazabilidad financiera auditable y sincronizar cuotas comerciales sin perder notificaciones críticas.',
     decisions: [
-      'Ledger financiero append-only en PostgreSQL (pgx/v5) sobre Go 1.27 para trazabilidad completa de puntos y canjes.',
-      'Claves de idempotencia atómica (Idempotency-Key) en operaciones de acreditación y canje para impedir duplicaciones bajo concurrencia o reintentos.',
-      'Outbox transaccional para emails con reintentos controlados y sincronización en tiempo real de cuotas mediante webhooks de facturación.',
-      'UX mobile-first en Angular 22 con flujos ruteados sin modales, lectura QR, temas claro/oscuro y sitio público en Astro 7 sobre Cloudflare Workers.',
+      'Ledger financiero append-only en PostgreSQL (pgx/v5) sobre Go 1.27 para registrar cada movimiento de puntos y canje con trazabilidad completa.',
+      'Claves de idempotencia atómica (Idempotency-Key) en operaciones de acreditación y canje para evitar duplicaciones bajo concurrencia o reintentos.',
+      'Outbox transaccional de emails con reintentos controlados y sincronización en tiempo real de cuotas mediante webhooks de facturación.',
+      'UX mobile-first en Angular 22 con flujos ruteados sin modales, lectura QR, temas claro/oscuro y landing en Astro 7 desplegada en Cloudflare Workers.',
     ],
-    differentiation: [
-      'Ledger financiero append-only',
-      'Claves de idempotencia atómica',
-      'Outbox transaccional con reintentos',
-      'UX mobile-first sin modales',
+    metrics: [
+      { value: 'Append-only', label: 'Ledger financiero en PostgreSQL' },
+      { value: 'Idempotency-Key', label: 'Protección atómica anti-duplicados' },
+      { value: 'Outbox + Webhooks', label: 'Emails y cuotas transaccionales' },
+      { value: 'Sin modales', label: 'Flujos mobile-first en Angular 22' },
     ],
     stack: [
       'Go 1.27',
@@ -136,56 +145,26 @@ export const PROJECTS: readonly ProjectCaseStudy[] = [
     ],
   },
   {
-    id: 'gouras-music',
-    name: "Goura's Music & Fonograma Records",
-    category: 'E-commerce de instrumentos y showcase editorial con CMS',
-    scope: 'Plataforma a medida · La Guitarrería Variopinta (Buenos Aires)',
-    indexSummary: 'Next.js 16 · Express 5 · Prisma · CMS /admin',
-    context:
-      'Tienda e-commerce, catálogo dinámico de guitarras vintage y modernas, amplificadores, vinilos de Fonograma Records y espacio editorial con entrevistas a músicos.',
-    problem:
-      'Unificar una presentación editorial con foco visual y un catálogo técnico heterogéneo cuyas especificaciones filtrables varían drásticamente entre instrumentos, pedales y discos.',
-    decisions: [
-      'Frontend en Next.js 16 (App Router + Turbopack), React 19, TypeScript y Tailwind CSS v4 con coreografía de scroll (GSAP, ScrollTrigger y Lenis), TanStack Query, Zustand y validación con Zod.',
-      'API REST en Node.js, Express 5, Prisma ORM y PostgreSQL con autenticación JWT e integración de pagos mediante Mercado Pago.',
-      'Panel /admin con plantillas dinámicas de especificaciones filtrables por categoría y carga multi-imagen drag-and-drop.',
-    ],
-    differentiation: [
-      'Plantillas dinámicas de atributos filtrables',
-      'Panel /admin con carga multi-imagen',
-      'Checkout integrado con Mercado Pago',
-    ],
-    stack: [
-      'Next.js 16',
-      'React 19',
-      'Node.js',
-      'Express 5',
-      'Prisma ORM',
-      'PostgreSQL',
-    ],
-    links: [],
-    availabilityNote:
-      'La URL pública de demostración en Vercel devolvió un error de servidor al momento de la verificación; se conserva la documentación técnica verificada del caso.',
-  },
-  {
     id: 'julieta-photography',
     name: 'Julieta Photography',
-    category: 'Portfolio editorial de fotografía y CMS in-situ',
-    scope: 'Arquitectura full-stack · Repositorios públicos en GitHub',
-    indexSummary: 'Angular 22 SSR · Spring Boot 3.3 · Spring Security 6',
+    shortName: 'Julieta',
+    category: 'Portfolio editorial de fotografía fine-art y CMS in-situ',
+    scope: 'Sitio en vivo y código abierto · Angular SSR + Spring Boot',
+    deckSummary: 'Angular 22 SSR · Cloudinary CDN · Spring Security 6 JWT',
     context:
-      'Portfolio fotográfico de alto impacto visual con optimización de entregas fotográficas y edición de contenido en vivo directamente sobre la plataforma.',
+      'Portfolio fotográfico editorial y tienda de obras físicas con dirección visual inmersiva, entregas de alta resolución y edición de contenido en vivo directamente desde la plataforma.',
     problem:
-      'Conservar tiempos rápidos de carga y nitidez visual en galerías pesadas mientras el administrador edita álbumes, textos y cobros sin depender de despliegues técnicos.',
+      'Equilibrar fotografía de gran formato y ritmo editorial fluido con tiempos rápidos de carga, seguridad administrativa y edición in-situ sin depender de despliegues técnicos.',
     decisions: [
-      'Frontend en Angular 22 SSR, TypeScript y Tailwind CSS v4 con scroll suave (GSAP y Lenis) y entrega optimizada vía CDN en Cloudinary.',
+      'Frontend en Angular 22 SSR, TypeScript y Tailwind CSS v4 con coreografía visual (GSAP y Lenis), optimización responsiva vía CDN en Cloudinary y despliegue en Vercel.',
       'Backend REST en Java 17 y Spring Boot 3.3 protegido con Spring Security 6 (JWT + BCrypt) y persistencia en Spring Data JPA sobre SQLite.',
-      'Procesamiento automático de miniaturas con Thumbnailator, caché en memoria con Caffeine Cache e integración de Mercado Pago.',
+      'Procesamiento automático de miniaturas con Thumbnailator, caché en memoria con Caffeine Cache e integración de pagos con Mercado Pago.',
     ],
-    differentiation: [
-      'Edición de contenido in-situ autenticada',
-      'Spring Security 6 con JWT + BCrypt',
-      'Pipeline de imágenes con Thumbnailator y Cloudinary',
+    metrics: [
+      { value: 'Angular 22 SSR', label: 'Renderizado y entrega Cloudinary' },
+      { value: 'Spring Boot 3.3', label: 'API Java 17 + Spring Security 6' },
+      { value: 'CMS In-Situ', label: 'Edición autenticada con JWT + BCrypt' },
+      { value: 'Thumbnailator', label: 'Miniaturas y caché con Caffeine' },
     ],
     stack: [
       'Angular 22 SSR',
@@ -194,8 +173,14 @@ export const PROJECTS: readonly ProjectCaseStudy[] = [
       'Spring Security 6',
       'SQLite',
       'Cloudinary',
+      'Mercado Pago',
     ],
     links: [
+      {
+        label: 'Visitar sitio en vivo',
+        href: 'https://juli-fotografia-front-oafx.vercel.app/',
+        kind: 'live',
+      },
       {
         label: 'Código Frontend',
         href: 'https://github.com/Danrognoni/JuliFotografia-FRONT',

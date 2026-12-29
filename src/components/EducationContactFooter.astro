@@ -5,10 +5,10 @@ import { withBase } from '../utils/url';
 const cvUrl = withBase(PROFILE.cvHref);
 ---
 
-<section id="contacto" class="section-band section-anchor" aria-labelledby="contacto-heading">
+<section id="contacto" class="chapter-close chapter-light section-anchor" aria-labelledby="contacto-heading">
   <div class="wrap close-grid">
     <div class="credentials-block">
-      <h2 class="section-title credentials-heading">Formación e idiomas</h2>
+      <h2 class="close-section-title">Formación e idiomas</h2>
 
       <div class="edu-entry">
         <h3 class="edu-degree">{EDUCATION.degree}</h3>
@@ -33,7 +33,7 @@ const cvUrl = withBase(PROFILE.cvHref);
     </div>
 
     <div class="contact-block">
-      <h2 id="contacto-heading" class="section-title">Contacto</h2>
+      <h2 id="contacto-heading" class="contact-headline">Hablemos de ingeniería y producto</h2>
       <p class="contact-lead">
         Disponible para roles Full-Stack, Backend (Go / Java / Node.js) o Frontend (Angular / Next.js / TypeScript) en modalidad remota para LATAM e internacional, o híbrida en Mar del Plata.
       </p>
@@ -44,7 +44,7 @@ const cvUrl = withBase(PROFILE.cvHref);
         </a>
         <button
           type="button"
-          class="btn btn-tonal copy-btn"
+          class="btn btn-tonal-light copy-btn"
           data-copy-email={PROFILE.email}
         >
           <span data-copy-label>Copiar correo</span>
@@ -53,10 +53,10 @@ const cvUrl = withBase(PROFILE.cvHref);
       <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
 
       <div class="contact-actions">
-        <a class="btn btn-primary" href={`mailto:${PROFILE.email}`}>
+        <a class="btn btn-primary-light" href={`mailto:${PROFILE.email}`}>
           <span>Enviar correo</span>
         </a>
-        <a class="btn btn-tonal" href={cvUrl} download>
+        <a class="btn btn-tonal-light" href={cvUrl} download>
           <span>{PROFILE.cvLabel}</span>
           <svg class="btn-icon btn-icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 4v12" />
@@ -108,7 +108,7 @@ const cvUrl = withBase(PROFILE.cvHref);
   </div>
 </section>
 
-<footer class="site-footer">
+<footer class="site-footer chapter-light">
   <div class="wrap footer-inner">
     <p class="footer-meta tabular">
       <span>{PROFILE.name}</span>
@@ -126,15 +126,22 @@ const cvUrl = withBase(PROFILE.cvHref);
 </footer>
 
 <style>
+  .chapter-close {
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    padding-block: clamp(2.5rem, 5vw, 4rem) clamp(4rem, 8vw, 6.25rem);
+    border-block-start: 1px solid var(--line-subtle);
+  }
+
   .close-grid {
     display: grid;
-    gap: clamp(2.75rem, 6vw, 4.5rem);
+    gap: clamp(2.75rem, 6vw, 4.75rem);
     align-items: start;
   }
 
   @media (min-width: 58rem) {
     .close-grid {
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
     }
   }
 
@@ -143,8 +150,20 @@ const cvUrl = withBase(PROFILE.cvHref);
     min-width: 0;
   }
 
-  .credentials-heading {
-    margin-block-end: var(--space-6);
+  .close-section-title {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--ink-primary);
+    margin-block-end: var(--space-5);
+  }
+
+  .contact-headline {
+    font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+    color: var(--ink-primary);
   }
 
   .edu-entry {
@@ -157,6 +176,7 @@ const cvUrl = withBase(PROFILE.cvHref);
     font-size: 1.25rem;
     font-weight: 700;
     letter-spacing: -0.015em;
+    color: var(--ink-primary);
   }
 
   .edu-institution {
@@ -232,10 +252,9 @@ const cvUrl = withBase(PROFILE.cvHref);
   }
 
   .email-address:hover {
-    color: var(--accent);
+    color: var(--accent-cobalt);
   }
 
-  /* Hide JS-only copy button gracefully when JS has not enhanced it */
   .copy-btn {
     display: none;
   }
@@ -265,8 +284,8 @@ const cvUrl = withBase(PROFILE.cvHref);
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    min-height: 3.25rem;
-    padding-inline: 0.25rem;
+    min-height: 3.35rem;
+    padding-inline: 0.35rem;
     text-decoration: none;
     font-weight: 600;
     color: var(--ink-primary);
@@ -286,7 +305,7 @@ const cvUrl = withBase(PROFILE.cvHref);
   }
 
   .social-ledger a:hover .social-end {
-    color: var(--accent);
+    color: var(--accent-cobalt);
   }
 
   .social-handle {
@@ -297,6 +316,8 @@ const cvUrl = withBase(PROFILE.cvHref);
   }
 
   .site-footer {
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
     border-block-start: 1px solid var(--line-subtle);
     padding-block: var(--space-6) calc(var(--space-6) + env(safe-area-inset-bottom));
   }
@@ -322,7 +343,7 @@ const cvUrl = withBase(PROFILE.cvHref);
     align-items: center;
     gap: 0.375rem;
     min-height: 2.75rem;
-    padding-inline: 0.25rem;
+    padding-inline: 0.35rem;
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--ink-secondary);
@@ -330,7 +351,7 @@ const cvUrl = withBase(PROFILE.cvHref);
   }
 
   .footer-top:hover {
-    color: var(--accent);
+    color: var(--accent-cobalt);
   }
 
   @media (max-width: 30rem) {

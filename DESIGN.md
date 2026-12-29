@@ -1,44 +1,44 @@
 ---
-name: Dante Rognoni — Engineering Monograph
-description: Architectural engineering folio pairing mineral paper, carbon ink, blueprint cobalt, and obsidian exhibition frames.
+name: Dante Rognoni — Cinematic Architectural Exhibition
+description: Alternating obsidian and mineral-paper chapters showcasing real desktop and mobile product captures with zero-bloat CSS scroll choreography.
 colors:
-  paper: "#f4f5f3"
+  obsidian: "#090b0f"
+  clinical: "#061012"
+  gallery: "#12110e"
+  bycode: "#0a0c13"
+  paper: "#f4f5f2"
   elevated: "#ffffff"
-  tonal: "#e9ece8"
-  tonal-hover: "#dde2dc"
-  plate: "#0f1317"
-  plate-elevated: "#161c22"
-  ink-primary: "#111417"
-  ink-secondary: "#39424a"
-  ink-muted: "#525d66"
-  ink-on-plate: "#f2f5f7"
-  accent: "#1d4ed8"
-  accent-hover: "#1e40af"
-  accent-soft: "#e6eeff"
+  tonal: "#e6e9e4"
+  ink-light: "#f4f6f8"
+  ink-primary: "#101317"
+  accent-clinical: "#5eead4"
+  accent-cobalt: "#1d4ed8"
+  accent-gallery: "#e5d2b5"
+  accent-bycode: "#818cf8"
 typography:
   display:
     fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
-    fontSize: "5.2rem"
+    fontSize: "6rem"
     fontWeight: 700
-    lineHeight: 0.96
-    letterSpacing: "-0.035em"
+    lineHeight: 0.92
+    letterSpacing: "-0.038em"
   headline:
     fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
-    fontSize: "2.75rem"
+    fontSize: "4.15rem"
     fontWeight: 700
-    lineHeight: 1.08
-    letterSpacing: "-0.025em"
+    lineHeight: 1.02
+    letterSpacing: "-0.032em"
   title:
     fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
     fontSize: "1.45rem"
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.015em"
   body:
     fontFamily: "Public Sans, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.64
+    lineHeight: 1.66
     letterSpacing: "0em"
   label:
     fontFamily: "JetBrains Mono, ui-monospace, monospace"
@@ -47,128 +47,99 @@ typography:
     lineHeight: 1.6
     letterSpacing: "0em"
 rounded:
-  sm: "6px"
-  md: "12px"
-  lg: "16px"
+  sm: "8px"
+  md: "14px"
+  lg: "20px"
+  phone: "28px"
 spacing:
   sm: "0.5rem"
   md: "1rem"
   lg: "2rem"
   xl: "4rem"
 components:
-  button-primary:
+  button-light:
+    backgroundColor: "{colors.ink-light}"
+    textColor: "{colors.obsidian}"
+    rounded: "{rounded.sm}"
+    padding: "12px 22px"
+    height: "46px"
+  button-primary-light:
     backgroundColor: "{colors.ink-primary}"
     textColor: "{colors.elevated}"
     rounded: "{rounded.sm}"
-    padding: "11px 20px"
-    height: "44px"
-  button-primary-hover:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.elevated}"
-  button-tonal:
+    padding: "12px 22px"
+    height: "46px"
+  button-tonal-light:
     backgroundColor: "{colors.tonal}"
     textColor: "{colors.ink-primary}"
     rounded: "{rounded.sm}"
-    padding: "11px 20px"
-    height: "44px"
-  button-tonal-hover:
-    backgroundColor: "{colors.tonal-hover}"
-    textColor: "{colors.ink-primary}"
+    padding: "12px 22px"
+    height: "46px"
 ---
 
-# Design System: Dante Rognoni — Engineering Monograph
+# Design System: Dante Rognoni — Cinematic Architectural Exhibition
 
 ## Overview
 
-**Creative North Star: "The Architectural Engineering Folio"**
+**Creative North Star: "The Cinematic Architectural Exhibition"**
 
-This design system frames full-stack production software as an architectural monograph rather than a generic SaaS landing page or dark-mode developer template. Cool mineral paper, carbon ink, and hairline structural registers keep technical reading effortless in daylight while giving dark-mode production captures high-contrast exhibition framing.
+This system treats real shipped software products as curated exhibition chapters rather than uniform cards. Each major project inhabits a dedicated atmospheric chapter tuned to its own real visual identity—obsidian stage for the hero, deep clinical slate for DoctorChart & TurnosMédicos, luminous daylight paper for Pointly, fine-art darkroom for Julieta Photography, graphite for ByCode Software, and mineral paper for capabilities and contact.
 
-Every layout rhythm responds to content priority instead of repeating uniform cards: the opening pairs a typographic masthead with a linked system register, flagship SaaS systems receive dedicated full-width and asymmetric split spreads, and bespoke platforms share a balanced editorial diptych.
+Motion is native, compositor-only, and zero-dependency: masked display entrance in the hero, CSS Scroll-Driven Animations (`animation-timeline: scroll()` and `view()`) for the reading progress hairline, panoramic cinema reveal, and subtle mobile device parallax, with full visibility and graceful degradation when reduced motion or no-JS applies.
 
 **Key Characteristics:**
-- High-contrast daylight mineral paper ground (`#f4f5f3`) with obsidian exhibition frames (`#0f1317`) reserved exclusively for verified product captures and editorial plates.
-- Self-hosted variable typography pairing Bricolage Grotesque, Public Sans, and JetBrains Mono strictly for real specs, URLs, and code identifiers.
-- Hairline structural rules (`1px` and `2px` carbon dividers) and borderless tonal secondary controls.
-- Progressive enhancement: complete visual fidelity, navigation, and media visibility without JavaScript.
+- Real desktop, workflow-crop, and mobile captures from live production applications framed in clean desktop screens and realistic mobile bezels.
+- Alternating dark/light chapter cadence with dedicated WCAG AA accents per product (`#5eead4` clinical mint, `#1d4ed8` blueprint cobalt, `#e5d2b5` fine-art sand, `#818cf8` ByCode indigo).
+- Self-hosted variable WOFF2 typography (`Bricolage Grotesque`, `Public Sans`, `JetBrains Mono`) and ~1 KB gzip total native TypeScript.
 
 ## Colors
 
-A restrained daylight editorial palette anchored in cool stone neutrals, one high-contrast blueprint cobalt accent, and deep obsidian exhibition frames.
+Each chapter owns its surface polarity and one disciplined accent token verified for WCAG AA contrast.
 
 ### Primary
-- **Blueprint Cobalt** (`#1d4ed8`): Reserved for primary hover promotion, inline text actions, technical list markers, focus rings, and text selection (contrast 6.6:1 on mineral paper).
-- **Deep Blueprint** (`#1e40af`): Hover and active state for blueprint text accents and highlighted architectural flow nodes.
-- **Blueprint Wash** (`#e6eeff`): Subtle structural highlight for focal nodes in architectural flow diagrams.
+- **Clinical Mint** (`#5eead4` with `#04221f` ink): DoctorChart primary CTA, active tabs, and verifiable database metrics.
+- **Blueprint Cobalt** (`#1d4ed8`): Pointly transactional accent, light-chapter button hover, and focus rings.
+- **Fine-Art Sand** (`#e5d2b5` with `#171410` ink): Julieta Photography live CTA and technical specification highlights.
+- **ByCode Indigo** (`#818cf8`): Experience role emphasis and architectural track markers.
 
 ### Neutral
-- **Mineral Paper** (`#f4f5f3`): Primary page canvas; cool off-white stone surface free of warm-cream clichés.
-- **Crisp Sheet** (`#ffffff`): Elevated specification cards such as the Pointly flow wrapper and direct email strip.
-- **Tonal Stone** (`#e9ece8`, hover `#dde2dc`): Borderless secondary button fills and hover surfaces for ruled index rows.
-- **Carbon Ink** (`#111417`): Headings, primary actions, primary prose, and strong `2px` structural section headers.
-- **Slate Ink** (`#39424a`) & **Muted Slate** (`#525d66`): Secondary descriptions and technical metadata maintaining WCAG AA contrast (>= 4.5:1).
-- **Obsidian Plate** (`#0f1317`, elevated `#161c22`) with **Ice Ink** (`#f2f5f7`): Dedicated exhibition housing for dark-themed live captures and editorial plates.
+- **Obsidian Stage** (`#090b0f`), **Clinical Slate** (`#061012`), **Gallery Umber** (`#12110e`), **ByCode Graphite** (`#0a0c13`) paired with **Ice Light** (`#f4f6f8`) and **Mist Secondary** (`#b9c3ce`).
+- **Mineral Paper** (`#f4f5f2`), **Crisp White** (`#ffffff`), and **Tonal Stone** (`#e6e9e4`) paired with **Carbon Ink** (`#101317`) and **Slate Ink** (`#374049`).
 
 ### Named Rules
-**The One-Accent Discipline.** Blueprint Cobalt marks interaction, structure, and focus—never decorative background gradients or glowing shadows.
+**The Chapter Polarity Rule.** Alternate dark exhibition stages with crisp daylight architectural chapters so visual hierarchy resets naturally across scroll without decorative dividers.
 
 ## Typography
 
-**Display Font:** Bricolage Grotesque (self-hosted variable WOFF2, weights 500–700, fallback `system-ui, sans-serif`)
-**Body Font:** Public Sans (self-hosted variable WOFF2, weights 400–600, fallback `system-ui, sans-serif`)
-**Label/Mono Font:** JetBrains Mono (self-hosted variable WOFF2, weights 400–500, fallback `ui-monospace, monospace`)
-
-**Character:** Optical neo-grotesque display authority paired with an institutional sans engineered for long-form technical clarity and tabular numbers.
-
-### Hierarchy
-- **Display** (700, `clamp(2.65rem, 6.6vw, 5.2rem)`, `0.96` line-height, `-0.035em` tracking): Hero identity name only.
-- **Headline** (700, `clamp(1.85rem, 3.4vw, 2.75rem)`, `1.08` line-height): Major section titles, standing on their own with zero eyebrow kickers.
-- **Title** (600–700, `1.15rem`–`2.35rem`, `1.08`–`1.2` line-height): Case study titles, experience tracks, and capability domains.
-- **Body** (400–500, `1rem`–`1.156rem`, `1.6`–`1.66` line-height, max `62ch`): Narrative prose, architectural decisions, and context.
-- **Mono Spec** (400–500, `0.78rem`–`0.875rem`, `1.6`–`1.75` line-height): Stack readouts, versions, dates, URLs, and schema counts (`tabular-nums`).
-
-### Named Rules
-**The No-Kicker Rule.** Headings carry their own hierarchy without uppercase eyebrow pills or decorative section numbering (`01`, `02`).
+**Display Font:** Bricolage Grotesque (self-hosted variable WOFF2, weights 500–700)
+**Body Font:** Public Sans (self-hosted variable WOFF2, weights 400–600)
+**Spec Font:** JetBrains Mono (self-hosted variable WOFF2, weights 400–500)
 
 ## Layout
 
-Single-column mobile-first flow from `320px` scaling into asymmetric multi-column spreads (`76rem` max container width, fluid gutter `clamp(1rem, 3.5vw, 2.25rem)`). Content leads in DOM order so mobile phones and screen readers always encounter project headings before media plates. Generous vertical separation (`clamp(3.25rem, 7vw, 5.75rem)`) divides major bands along `1px` hairlines while tight `4px`–`12px` steps keep grouped metadata cohesive.
+Mobile-first composition from `320px` to `80rem` (`1280px`) max container width. Desktop chapters combine overlapping desktop+mobile captures with zero text occlusion; phones re-compose each chapter into legible vertical flows with `>= 44×44px` touch targets and zero horizontal overflow.
 
 ## Elevation & Depth
 
-Flat architectural hierarchy by default. Depth is reserved strictly for exhibition plates housing real screenshots and the mobile navigation drawer shadow (`0 20px 44px rgba(17, 20, 23, 0.14)`).
-
-### Shadow Vocabulary
-- **Exhibition Plate** (`box-shadow: 0 18px 42px rgba(15, 19, 23, 0.14)`): Anchors dark obsidian screenshot frames above mineral paper.
-- **Mobile Drawer** (`box-shadow: 0 20px 44px rgba(17, 20, 23, 0.14)`): Separates the expanded mobile `<details>` menu panel from underlying prose.
+Depth lives strictly on real product frames (`0 26px 70px rgba(0,0,0,0.44)` on dark stages, `0 28px 64px rgba(16,19,23,0.18)` on daylight chapters) and floating phone bezels.
 
 ## Shapes
 
-Sharp architectural restraint: `6px` radius for controls and flow steps, `12px` radius for exhibition plates and elevated strips, and hairline `1px`/`2px` horizontal rules for ledgers and registers.
+`8px` buttons and tabs, `14px` desktop browser frames and track bands, `28px` mobile device bezels.
 
 ## Components
 
-### Buttons
-- **Shape:** Subtle architectural corners (`6px` radius), minimum `44px` (`2.75rem`) height across all viewports.
-- **Primary:** Carbon Ink (`#111417`) fill with Crisp Sheet (`#ffffff`) text, shifting to Blueprint Cobalt (`#1d4ed8`) on hover.
-- **Secondary (Tonal):** Borderless Tonal Stone (`#e9ece8`) fill shifting to `#dde2dc` on hover, reserving visible outlines strictly for `:focus-visible`.
-
-### Navigation
-- Sticky translucent paper bar (`rgba(244, 245, 243, 0.92)` + `10px` blur) with brand anchor, four desktop section links, and direct CV download.
-- Below `50rem`, switches to a native `<details>`/`<summary>` mobile drawer (`>= 44×44px` toggle and `>= 50px` menu rows) operable with zero JavaScript and enhanced with Escape and outside-click dismissal.
-
-### Exhibition Plates & Editorial Plates
-- **Exhibition Plates** (`#0f1317`): Frame verified production captures (DoctorChart, TurnosMédicos, Pointly) with an accessible tab switcher (progressively enhanced; side-by-side fallback without JS) and honest caption metadata.
-- **Editorial Plates** (`#161311` warm charcoal / `#111418` monochrome darkroom): Explicitly labeled architectural compositions with pure geometric SVG motifs used where live screenshots are unavailable or intentionally omitted.
+- **Hero Layered Exhibition Deck:** 3-layer perspective stack of DoctorChart, Pointly, and Julieta desktop captures with keyboard/pointer tab controls (`0.99 KB` gzip total script).
+- **Clinical 3-Screen Switcher + Floating Phone:** Switches between DoctorChart OMS curves, clinical consultation flow, and TurnosMédicos desktop alongside a floating TurnosMédicos mobile device.
+- **Pointly Two-Tier Stage:** Desktop wallet + floating mobile bezel above, cropped POS transaction (`$7.000 → +70 pts → 250 pts`) paired with a responsive transactional pipeline below.
+- **Julieta Cinema Gallery:** Full-width panoramic hero reveal above a curated warm-cream gallery paired with its mobile capture.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep body prose at `>= 16px`, headings balanced with `text-wrap: balance`, and all interactive targets at `>= 44×44px`.
-- **Do** use `font-variant-numeric: tabular-nums` on GPA, table counts, dates, and timezones.
-- **Do** keep all essential content visible and navigable when JavaScript is disabled or `prefers-reduced-motion: reduce` is active.
+- **Do** animate only compositor-friendly `transform`, `opacity`, and subtle `clip-path`, respecting `prefers-reduced-motion`.
+- **Do** keep all real content visible by default without JavaScript.
 
 ### Don't:
-- **Don't** add eyebrow kickers, pulsing status dots, gradient text, decorative section numerals, or harsh `1px` wireframe borders around secondary buttons.
-- **Don't** hide horizontal overflow with `overflow-x: hidden` on `html` or `body`.
-- **Don't** fabricate screenshots of unavailable interfaces or duplicate uniform project cards across the four case studies.
+- **Don't** overlap floating devices over key headings or UI text of sibling captures.
+- **Don't** introduce heavy JS animation libraries, eyebrow kickers, or fake interfaces.
