@@ -21,6 +21,9 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 
+# local agent skills
+.agents/
+
 # impeccable local/runtime artifacts
 .impeccable/config.local.json
 .impeccable/questions/
